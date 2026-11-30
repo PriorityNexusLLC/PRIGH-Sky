@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who gives to my representative</title>
+<meta name="description" content="Pick your state and a member of Congress: the company PACs that gave to them this election cycle, and the bills those companies lobbied on. Every line links to its filed record.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  :root { --paper: #0b0d14; --surface: #12151f; --ink: #e9e7e1; --ink-soft: #9aa3b5; --line: #232838; --line-strong: #323a4e; --accent: #85a6ec; --accent-soft: #1b2540;
+          --verified: #5cc3a3; --caution: #e0a35c; --font-display: "Fraunces", Georgia, serif; --font-body: "IBM Plex Sans", system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); line-height: 1.5; }
+  a { color: var(--accent); }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 16px; }
+  nav { border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 18px; min-height: 52px; padding-top: 10px; padding-bottom: 10px; font-size: 14px; }
+  nav .brand { color: var(--ink); text-decoration: none; }
+  nav .brand b { font-weight: 600; letter-spacing: .04em; }
+  nav .brand span { color: var(--ink-soft); margin-left: 6px; }
+  nav .links a { margin-right: 18px; text-decoration: none; color: var(--ink-soft); }
+  nav .links a:hover { color: var(--ink); }
+  header { padding: 56px 0 28px; }
+  h1 { font-family: var(--font-display); font-weight: 600; font-size: clamp(30px, 5vw, 46px); line-height: 1.12; margin: 0 0 14px; }
+  .lead { font-size: 18px; color: var(--ink-soft); max-width: 640px; margin: 0; }
+  .counts { display: flex; flex-wrap: wrap; gap: 28px; margin: 26px 0 0; padding: 0; list-style: none; }
+  .counts li { font-size: 14px; color: var(--ink-soft); }
+  .counts b { display: block; font-family: var(--font-display); font-size: 26px; color: var(--ink); font-weight: 600; }
+  .go { display: inline-block; margin-top: 28px; padding: 12px 20px; background: var(--accent); color: #0b0d14; border-radius: 8px; text-decoration: none; font-weight: 600; }
+  .go:hover { filter: brightness(1.08); }
+  h2 { font-family: var(--font-display); font-weight: 600; font-size: 24px; margin: 40px 0 6px; }
+  .sub { color: var(--ink-soft); margin: 0 0 18px; }
+  .tabs { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .tab { display: block; padding: 16px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; text-decoration: none; color: var(--ink); }
+  .tab:hover { border-color: var(--line-strong); background: var(--accent-soft); }
+  .tab h3 { margin: 0 0 4px; font-size: 17px; font-weight: 600; }
+  .tab h3 span { color: var(--accent); font-weight: 500; font-size: 14px; margin-left: 8px; }
+  .tab p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+  .rules { margin: 0; padding-left: 20px; color: var(--ink-soft); }
+  .rules li { margin: 6px 0; }
+  .rules b { color: var(--ink); }
+  footer { margin-top: 56px; padding: 24px 0 48px; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: 14px; }
+  @media (min-width: 700px) { .tabs { grid-template-columns: 1fr 1fr; } }
+
+  .note { color: var(--ink-soft); font-size: 15px; max-width: 700px; }
+  .picks { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 0; font-size: 14px; color: var(--ink-soft); }
+  .pick { padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--accent); text-decoration: none; font-variant-numeric: tabular-nums; }
+  .pick:hover { background: var(--accent-soft); }
+  .pick.on { background: var(--accent); color: #0b0d14; border-color: var(--accent); font-weight: 600; }
+  .facts { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 22px 0 0; padding: 0; list-style: none; }
+  .facts li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; color: var(--ink-soft); font-size: 14px; }
+  .facts b { display: block; font-family: var(--font-display); font-size: 24px; color: var(--ink); font-weight: 600; }
+  h3 { font-size: 17px; margin: 26px 0 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+  .btn { font: inherit; font-size: 13px; font-weight: 500; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--accent); cursor: pointer; }
+  .btn:hover { background: var(--accent-soft); }
+  .btn.primary { background: var(--accent); color: #0b0d14; border-color: var(--accent); font-weight: 600; }
+  ol.rows, ul.rows { list-style: none; margin: 0; padding: 0; }
+  .rows li { display: grid; grid-template-columns: 1fr; gap: 2px 14px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .rows .amt { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ink); }
+  .rows .k { color: var(--ink-soft); font-size: 13px; }
+  .rows a, #whole a { text-decoration: none; }
+  .rows a:hover, #whole a:hover { text-decoration: underline; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; font-size: 14px; }
+  .scroll table { min-width: 640px; }
+  th, td { text-align: left; vertical-align: top; padding: 6px 12px 6px 0; border-bottom: 1px solid var(--line); color: var(--ink-soft); }
+  th { color: var(--ink); font-weight: 600; }
+  td.m, th.m { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink); }
+  td small { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  #whole { position: fixed; inset: 0; z-index: 50; overflow: auto; background: var(--paper); padding: 20px 0 60px; }
+  #whole[hidden] { display: none; }
+  #whole h1 { font-size: clamp(22px, 4vw, 30px); }
+  #whole .btns { display: flex; gap: 10px; margin: 0 0 18px; position: sticky; top: 0; background: var(--paper); padding: 8px 0; }
+  #whole table { width: 100%; }
+  @media (min-width: 700px) { .facts { grid-template-columns: 1fr 1fr 1fr; } .rows li { grid-template-columns: 130px 1fr; } .rows .k { grid-column: 2; } }
+  @media print {
+    body.whole > :not(#whole) { display: none !important; }
+    #whole { position: static; background: #fff; color: #111; padding: 0; }
+    #whole .wrap { max-width: none; padding: 0; }
+    #whole th, #whole td, #whole td.m, #whole td small, #whole .note, #whole h1 { color: #111; border-color: #ccc; }
+    #whole a { color: #1a3f8f; }
+    #whole table { font-size: 10px; } #whole tr { break-inside: avoid; } #whole thead { display: table-header-group; }
+    .no-print { display: none !important; }
+  }
+
+.pickers{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 6px}
+.pickers label{display:flex;flex-direction:column;gap:4px;font-size:.9rem;min-width:220px;flex:1}
+.pickers select{font:inherit;padding:10px;border-radius:8px;border:1px solid #5a6a8a;background:#0e1730;color:#eef2fb;min-height:44px}
+#who{margin-top:18px}
+#who h2{margin-bottom:2px}
+#who .tot{font-size:1.15rem;margin:10px 0}
+#who .loop{border-left:3px solid #e0b04a;padding:6px 0 6px 12px;margin:12px 0}
+#who .loop small{display:block;opacity:.85}
+</style>
+</head>
+<body>
+<!-- pnbar: the Priority Nexus site menu -->
+<style>.pnbar{background:#000;border-bottom:1px solid #2a2140;font:14px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}.pnbar>div{max-width:1040px;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:16px;height:40px;overflow-x:auto;white-space:nowrap}.pnbar a{color:#a79fbd;text-decoration:none}.pnbar a:hover,.pnbar a.here{color:#ece8f5}.pnbar .b{display:flex;align-items:center;gap:8px;color:#ece8f5;font-weight:700;letter-spacing:.04em;margin-right:auto}.pnbar img{width:22px;height:22px;border-radius:5px}@media(max-width:640px){.pnbar .b span{display:none}}.pnbar .pm{display:none;margin-left:auto;font:inherit;font-weight:600;color:#ece8f5;background:rgba(139,63,224,.18);border:1px solid #2a2140;border-radius:8px;padding:4px 12px;cursor:pointer}@media(max-width:760px){.pnbar>div{flex-wrap:wrap;height:auto;min-height:40px;overflow:visible;white-space:normal;gap:0 16px}.pnbar .b{margin-right:0;padding:9px 0}.pnbar .b span{display:inline}.pnbar .pm{display:block}.pnbar>div>a:not(.b){display:none;width:calc(100vw - 32px);padding:12px 0;border-top:1px solid #2a2140;font-size:16px}.pnbar.open>div>a:not(.b){display:block}.pnbar a.here{color:#b06cf5}}</style>
+<div class="pnbar"><div><a class="b" href="https://prioritynexusllc.org/"><img src="https://prioritynexusllc.org/pn-logo.png" alt=""><span>People First</span></a><button class="pm" type="button" aria-expanded="false" onclick="var n=this.closest(`.pnbar`);this.setAttribute(`aria-expanded`,n.classList.toggle(`open`))">Menu</button><a href="https://prioritynexusllc.org/">Home</a><a href="https://prioritynexusllc.org/about/">About</a><a class="here" href="https://prioritynexusllc.org/projects/">Projects</a><a href="https://prioritynexusllc.org/when-a-limit-breaks/">Limit Breaks</a><a href="https://prioritynexusllc.org/predators/">Predators</a><a href="https://prioritynexusllc.org/resources/">Resources</a><a href="https://prioritynexusllc.org/accountability-check/">Accountability&nbsp;Check</a><a href="https://prioritynexusllc.org/contact/">Contact</a></div></div>
+<nav><div class="wrap">
+  <a class="brand" href="../"><b>PRIGH</b> <span>Public Record Institutional Governance &amp; Health</span></a>
+  <div class="links"><a href="../sky.html">Sky</a><a href="../check/">Accountability Check</a><a href="../sky.html?tab=method">Method</a><a href="https://github.com/PriorityNexusLLC/PRIGH-Sky">Code</a></div>
+</div></nav>
+
+<header><div class="wrap"><h1>Who gives to my representative</h1><p class="lead">Pick your state, then a name. You will see which company PACs gave to that member of Congress this election cycle, and where a company also paid to lobby on a bill that member introduced. All filed. All lawful.</p><ul class="facts"><li><b>539</b>members of Congress listed</li><li><b>10,682</b>company PAC gifts, $40,756,335</li><li><b>564</b>loops</li></ul></div></header><section><div class="wrap"><div class="pickers no-print"><label>State or territory<select id="st"><option value="">Pick a state</option><option value="AL">Alabama</option><option value="AK">Alaska</option><option value="AS">American Samoa</option><option value="AZ">Arizona</option><option value="AR">Arkansas</option><option value="CA">California</option><option value="CO">Colorado</option><option value="CT">Connecticut</option><option value="DE">Delaware</option><option value="DC">District of Columbia</option><option value="FL">Florida</option><option value="GA">Georgia</option><option value="GU">Guam</option><option value="HI">Hawaii</option><option value="ID">Idaho</option><option value="IL">Illinois</option><option value="IN">Indiana</option><option value="IA">Iowa</option><option value="KS">Kansas</option><option value="KY">Kentucky</option><option value="LA">Louisiana</option><option value="ME">Maine</option><option value="MD">Maryland</option><option value="MA">Massachusetts</option><option value="MI">Michigan</option><option value="MN">Minnesota</option><option value="MS">Mississippi</option><option value="MO">Missouri</option><option value="MT">Montana</option><option value="NE">Nebraska</option><option value="NV">Nevada</option><option value="NH">New Hampshire</option><option value="NJ">New Jersey</option><option value="NM">New Mexico</option><option value="NY">New York</option><option value="NC">North Carolina</option><option value="ND">North Dakota</option><option value="MP">Northern Mariana Islands</option><option value="OH">Ohio</option><option value="OK">Oklahoma</option><option value="OR">Oregon</option><option value="PA">Pennsylvania</option><option value="PR">Puerto Rico</option><option value="RI">Rhode Island</option><option value="SC">South Carolina</option><option value="SD">South Dakota</option><option value="TN">Tennessee</option><option value="TX">Texas</option><option value="UT">Utah</option><option value="VT">Vermont</option><option value="VI">Virgin Islands</option><option value="VA">Virginia</option><option value="WA">Washington</option><option value="WV">West Virginia</option><option value="WI">Wisconsin</option><option value="WY">Wyoming</option></select></label><label>Member of Congress<select id="nm" disabled><option value="">Pick a name</option></select></label></div><div id="who"></div>
+<h2>What a loop is</h2><p class="note">A company pays to lobby on a bill and reports it. A member of Congress introduced that bill. The same company has a fund for political gifts, called a PAC, and that fund gave to that member. Each of the three is a filed public record, and each is lawful. Giant bills that many companies lobby on, such as the yearly defense bill, are left out of the loops here.</p>
+<h2>What this does not show</h2><ul class="rules"><li>It is one kind of money: gifts from company PACs in the 2025-2026 cycle. A PAC is listed only when it is matched to its company by two facts, never by name alone.</li><li>It leaves out what people give in their own names, and gifts from unions, trade groups, party committees and super PACs. The link "All money in and out, at the FEC" under each name opens the whole record.</li><li>A gift does not show that a vote or a bill was bought. A company can give to a member who already agrees with it.</li><li>41 members are not matched to the FEC files on this site yet. Each of them has a link to search the FEC directly.</li><li>The loops come from 20,810 lobbying filings read. A company is counted only when its ID proves it is the same company on both lists, so the real number of loops is this many or more.</li><li>Sources: the <a href="https://www.fec.gov/data/browse-data/?tab=bulk-data">FEC bulk data files</a>, the lobbying filings at <a href="https://lda.gov/">lda.gov</a>, bill sponsors from <a href="https://www.govinfo.gov/bulkdata/BILLSTATUS">GovInfo</a>, and the House Clerk and Senate member lists. Anyone can read the same records.</li></ul></div></section>
+<footer><div class="wrap">Built 2026-11-30. A project of <a href="https://prioritynexusllc.org/">Priority Nexus LLC</a>. Not a verdict on anyone: a map of what was filed.<span class="visits"></span> This site counts visits and keeps nothing about the visitor, just the click.</div></footer>
+<script data-goatcounter="https://prioritynexusllc.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><script>fetch("https://prioritynexusllc.goatcounter.com/counter/TOTAL.json").then(function(r){return r.ok?r.json():null}).then(function(j){if(!j)return;document.querySelectorAll(".visits").forEach(function(e){e.textContent=" · "+j.count+" visits."})}).catch(function(){})</script><script>(function(){if(document.getElementById("pnshare"))return;var b=document.createElement("button");b.id="pnshare";b.type="button";b.textContent="Share";b.title="Copy the link to this page";b.style.cssText="position:fixed;right:14px;bottom:14px;z-index:9999;font:600 14px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#ece8f5;background:#2a1a4a;border:1px solid #6b4bb0;border-radius:999px;padding:9px 16px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.45)";function done(t){b.textContent=t;setTimeout(function(){b.textContent="Share"},2000)}function old(){var t=document.createElement("textarea");t.value=location.href;t.style.cssText="position:fixed;left:-999px";document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}t.remove();done(ok?"Link copied":"Copy failed")}b.onclick=function(){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(location.href).then(function(){done("Link copied")},old)}else old()};document.body.appendChild(b)})()</script>
+
+<script>
+(function () {
+  var st = document.getElementById("st"), nm = document.getElementById("nm"), who = document.getElementById("who");
+  var people = [], cache = {};
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
+  function money(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
+  function link(u, t) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(t) + "</a>"; }
+  function fill(list) {
+    people = list;
+    nm.innerHTML = '<option value="">Pick a name</option>' + list.map(function (p, i) { return '<option value="' + i + '">' + esc(p.n) + " · " + esc(p.o) + "</option>"; }).join("");
+    nm.disabled = false; who.innerHTML = "";
+  }
+  st.addEventListener("change", function () {
+    var s = st.value; nm.disabled = true; nm.innerHTML = '<option value="">Pick a name</option>'; who.innerHTML = "";
+    if (!s) return;
+    if (cache[s]) return fill(cache[s]);
+    who.innerHTML = '<p class="note">Reading the list.</p>';
+    fetch("data/" + s + ".json").then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (d) { cache[s] = d.people; fill(d.people); })
+      .catch(function () { who.innerHTML = '<p class="note">The list for this state did not open. Reload the page and pick again.</p>'; });
+  });
+  nm.addEventListener("change", function () {
+    var p = people[nm.value]; if (!p) { who.innerHTML = ""; return; }
+    var h = "<h2>" + esc(p.n) + '</h2><p class="sub">' + esc(p.o) + (p.p ? " · " + esc(p.p) : "") + "</p>";
+    var ways = [];
+    if (p.u) ways.push(link(p.u, "Official page"));
+    (p.c || []).forEach(function (c) { ways.push(link("https://www.fec.gov/data/candidate/" + c + "/", "All money in and out, at the FEC")); });
+    ways.push(link("https://prioritynexusllc.org/resources/", "Office address and phone"));
+    if (!p.m) {
+      h += '<p class="note">This member is not matched to the FEC files on this site yet, so nothing is listed here. That does not mean no company PAC gave. ' +
+           "The FEC has every candidate: " + link("https://www.fec.gov/data/candidates/?q=" + encodeURIComponent(p.n), "search the FEC for this name") + ".</p>";
+    } else if (!(p.g || []).length) {
+      h += '<p class="tot"><b>No gift listed this cycle</b> from a company PAC matched on this site.</p>';
+    } else {
+      h += '<p class="tot"><b>' + money(p.t) + "</b> from <b>" + p.g.length + "</b> company PAC" + (p.g.length === 1 ? "" : "s") + " this election cycle.</p>";
+    }
+    h += '<p class="note">' + ways.join(" · ") + "</p>";
+    if ((p.l || []).length) {
+      h += "<h3>Loops: " + p.l.length + '</h3><p class="note">The company paid to lobby on a bill this member introduced, and the company PAC gave to this member. ' +
+           "It does not show that the gift changed anything.</p>";
+      p.l.forEach(function (L) {
+        h += '<div class="loop"><b>' + esc(L.co) + "</b> gave " + money(L.g) + (L.f ? " (" + link(L.f, "FEC filing") + ")" : "") +
+             "<small>Bill: " + (L.bu ? link(L.bu, L.b) : esc(L.b)) + (L.t ? " · " + esc(L.t) : "") + "</small>" +
+             "<small>Lobbying filings that name the bill: " + L.fl.map(function (x) { return link(x[1], x[0]); }).join(", ") +
+             (L.more ? " and " + L.more + " more" : "") + "</small></div>";
+      });
+    }
+    if (p.s) {
+      h += '<p class="note">Bills this member introduced that lobbying filings name: ' + p.s.bills + ", in " + p.s.filings.toLocaleString("en-US") + " filings.</p>";
+    }
+    if ((p.g || []).length) {
+      h += '<h3>Every company PAC gift</h3><ol class="rows">' + p.g.map(function (g) {
+        return '<li><span class="amt">' + money(g[1]) + "</span><span>" + esc(g[0]) + '</span><span class="k">' +
+               link("https://www.fec.gov/data/committee/" + g[2] + "/", "the PAC at the FEC, " + g[2]) + "</span></li>";
+      }).join("") + "</ol>";
+    }
+    who.innerHTML = h;
+  });
+})();
+</script>
+</body>
+</html>
