@@ -80,3 +80,83 @@ Append-only record of what was added, edited, corrected, reviewed, deleted or pu
 | 2026-11-01 | Edited | Balance: 20 rows per measure on the page, Print for the rest | e6f0834b54d3 | commit | fb4dc1ce56586ecd |
 | 2026-11-01 | Edited | PRIGH contact: prighthesky@gmail.com on the Method and reply pages | b3822dd48c62 | commit | 5fa987c7ae10d3ad |
 | 2026-11-02 | Edited | Balance: epigraph, who watches the watchmen | 008d034802e4 | commit | c32bc675dd8506f7 |
+| 2026-11-03 | Edited | Check: Rules of a faith, four bodies' rulebooks through the nine gates | 4eed2dca3af8 | commit | e0befa524f2f5dfc |
+| 2026-11-03 | Edited | Balance: the standard text folds into a dropdown, What's written, where | f7d2c393c2cb | commit | dd41da1e22b23d46 |
+| 2026-11-03 | Edited | Check: Rules of a faith widened to thirteen bodies across traditions | 234e87b745b9 | commit | 98a850650ae298d4 |
+| 2026-11-03 | Edited | Check Method: bodies left out are named with the reason | dc7c8f678fe5 | commit | c0d6ba70f7d80e61 |
+| 2026-11-03 | Edited | Check: Rules of a faith, 23 bodies across traditions, left-out list updated | 639e60f120ae | commit | c7e6f133ccd79310 |
+| 2026-11-04 | Edited | Check: title menu lists every body under Rules of a faith | 5a7e42526f8e | commit | c37751ed22355be3 |
+| 2026-11-04 | Edited | Check: faith units show both readings, as written and usable by a person | 61f78b3f799f | commit | bf1983a1062733a6 |
+| 2026-11-04 | Edited | Check: a way out, the tenth line on faith units, read by eye per body | 911edb9e5d20 | commit | 450c1841c8e5175d |
+| 2026-11-04 | Edited | Check: the title menu is two levels, a set first, then its titles | c37719013e11 | commit | 2575d4f4f0dcbbf7 |
+| 2026-11-04 | Edited | Check: set menu shows the main words; the bracket text moves under the menus | 4586eeff6b20 | commit | c7d56eab2552288d |
+| 2026-11-04 | Edited | Check: faith units render all nine gates again; way out answers the first gate | 2ec1cfdcb4ee | commit | 71a17cc7e443193b |
+| 2026-11-04 | Edited | Check: bodies named by tradition, left-out traditions in the menu, the way out as a visible tenth line | 848e2535c468 | commit | a8106aa7460ea772 |
+| 2026-11-04 | Edited | Check: Where to look leads with the text's own source; rules of a faith point at the body's own site | 7417f01b10a3 | commit | 2225598e870946bc |
+| 2026-11-04 | Edited | Check: Method page broken into short paragraphs; bodies left out as a list | 928d1294a208 | commit | e29cd803cff0761e |
+| 2026-11-04 | Edited | Check: Rules for children set (3,157 units by type) and a who-speaks-for-the-child line under the result | efdd54547712 | commit | 54d3b12d195e9a6f |
+| 2026-11-04 | Edited | Check: four sets for people who cannot use a door alone (children, the elderly, the disabled, immigrants) with a who-speaks line | 3f8de377afdd | commit | e6be60e59c5c0c4f |
+| 2026-11-04 | Edited | Balance print: every name links to the entity on the map, address printed after it | 37a56c7506c0 | commit | 886803c5e0b602e3 |
+| 2026-11-04 | Edited | Check: Rules for children / the elderly / the disabled / immigrants as chips under the search bar; Rules on several and Not clear who chips dropped | 48c596534ed9 | commit | e4aad6a5ce1d70ef |
+| 2026-11-05 | Edited | refresh balance | 9f14ec13db3b | commit | 247228da0700cdc5 |
+| 2026-11-05 | Edited | Sky refresh: map of 2026-11-05 (weekly, Blackwood registry records) | 8122992c4531 | commit | 9c53363aa3ad0171 |
+| 2026-11-06 | Edited | Start page: what each tab shows, with a link; the sky moves to sky.html | c5873bc78edd | commit | e9fa77d6a6169e1c |
+| 2026-11-11 | Edited | Start page: top line spells out PRIGH, Public Record Institutional Governance & Health | 9093a58a5265 | commit | e40d997d3cdf81f0 |
+| 2026-11-11 | Edited | Links: prioritynexusllc.org replaces the github.io address (Josie 2026-11-11) | 4eebcdc2a1df | commit | 5172de86c801fd79 |
+| 2026-11-12 | Edited | Priority Nexus site menu as a strip above the start page and the check (Josie 2026-11-11) | 7f9fdb5ffb1c | commit | 20025f2cf8495519 |
+| 2026-11-12 | Edited | Sky: short top row, the other pages under More (Josie 2026-11-11) | 945e1b703ac0 | commit | 1c2b505d1326798f |
+| 2026-11-12 | Edited | School Concept added to the site menu strip | 06dc8704a324 | commit | 26227b6d40873a3f |
+| 2026-11-12 | Deleted | School Concept removed from the site menu strip | 44af0afbee11 | commit | eadb62f268df009e |
+| 2026-11-12 | Edited | refresh balance | 39f578d1fec2 | commit | 2c87a0a86eeb5454 |
+| 2026-11-12 | Edited | Accountability Check: Friction gate reads who must file, prove, wait or pay (74,621 federal and state texts); newer state units | 5375d8235c44 | commit | 98499f82d907d91f |
+| 2026-11-12 | Edited | Accountability Check: Rules for LGBTQ+ set, gathered from the text of every federal and state unit | 7ff13cd6e8e4 | commit | 1fbb4a64817ac607 |
+| 2026-11-13 | Edited | Accountability Check: Rules for women set; shorter badge names | b6fb72826e3e | commit | 5c25e5472c396228 |
+| 2026-11-13 | Edited | Sky and Balance refresh: map of 2026-11-12, star layout and flows rebuilt | 3982aa723d45 | commit | 17c2673bb58453c8 |
+| 2026-11-13 | Edited | Start page counts from the 2026-11-12 build | fc24f5515f80 | commit | 1477adad503684c8 |
+| 2026-11-13 | Edited | Site strip: Limit Breaks, Predators | c6584ef8ac7f | commit | 87f8a6956c7b1086 |
+| 2026-11-14 | Edited | Reports: section 4.4 now lists the Balance flags that name the subject | a18389820044 | commit | 957186105441d680 |
+| 2026-11-14 | Edited | Sky: sky.html?report=1#ENT opens that entity's report | 16f7f04c3214 | commit | c8bf8f8c375e71bb |
+| 2026-11-14 | Edited | Reports: a sitting-CEO finding is shown beside the CEO standard | 32b3569de673 | commit | 1dcd51036ab1b192 |
+| 2026-11-14 | Edited | Reports: plainer wording for a sitting-CEO finding | ccff60c643d6 | commit | cc208c44c8205040 |
+| 2026-11-14 | Edited | Visit counter on every page (no cookies, nothing kept about the visitor) | a292bd18b1e3 | commit | e736e355a17eb19a |
+| 2026-11-14 | Edited | Footer: nothing about the visitor, just the click | 64ff3e32e946 | commit | bbe51f1bc56ce1d6 |
+| 2026-11-17 | Edited | Accountability Check gets its own tab and page, with Rules or suggestions | 2c360cd772e3 | commit | bb579ec686895c2b |
+| 2026-11-17 | Edited | Reports: each Balance standard is labelled rule, suggestion, permission or no rule | 864022af5b46 | commit | 6bab7ceb3a7cc223 |
+| 2026-11-17 | Edited | Reports: full stop between a standard and its label | 3175f87d7ac6 | commit | 0e3ac78838cb4d9e |
+| 2026-11-17 | Edited | Balance tab: each measure says whether its standard is a rule, a suggestion, a permission or no rule | bf16bd8ecf1e | commit | 8e9c4e18eeb28d92 |
+| 2026-11-17 | Edited | Balance tab and reports link to Rules or suggestions | a9d02ae5a523 | commit | 3e29a4efa8c5fba8 |
+| 2026-11-17 | Edited | Balance tab: the rule-or-suggestion label stays in view above each drop-down | 36b7a83dd693 | commit | 9f0764982b8fce8c |
+| 2026-11-17 | Edited | People First by the logo; home doors: Check a company, Check a rule, I'm Hurt, I'm Scared | 2c2dbbec1087 | commit | 83306bd1328fec46 |
+| 2026-11-17 | Edited | Phones: Menu button on the site strip; home: the stuck lines bulge as pressure builds | 0e5a17956734 | commit | 6e8b98aa0e9ae2d3 |
+| 2026-11-17 | Edited | Check tool: phones use their own width, so the page and its Menu button fit | f25ca3fa1798 | commit | da0a7aa13ceec59e |
+| 2026-11-18 | Edited | Share button on every page: copies the page link | cd6a91e3aadd | commit | 27d5db9a238876f7 |
+| 2026-11-19 | Edited | refresh balance | 55549e741b32 | commit | 3993249eca053abd |
+| 2026-11-19 | Edited | Refresh 2026-11-19: 170,491 entities, 325,538 ties (after the weekly and Collect) | d6be281f2793 | commit | 1b3f4f76a6ad1b03 |
+| 2026-11-19 | Edited | Check: last week's law files back (New Jersey's source file was empty this morning) | 93c39c02c498 | commit | 53bcd0ed240584ee |
+| 2026-11-20 | Edited | Check: this week's law files, New Jersey re-read from its source (86,143 laws) | 32c67476c2ad | commit | ffa644d132ba8a24 |
+| 2026-11-22 | Edited | PAC movement page: what changed in the FEC's bulk files since the last copy | 245d8f1efd06 | commit | bc5577921f62d933 |
+| 2026-11-22 | Edited | PAC movement: the whole list of every category, to view, print or save as PDF | cd17329eb668 | commit | b823b3fd661446f3 |
+| 2026-11-22 | Edited | PAC movement: treasurers of record named | eb315bdad2ef | commit | aca62afecc8a007f |
+| 2026-11-23 | Edited | PAC movement refresh | d349c41a3ead | commit | 1d6f6c32921d0ae2 |
+| 2026-11-24 | Edited | refresh balance | aeeae0c3ef94 | commit | d4aae7256f87ecf5 |
+| 2026-11-24 | Edited | PAC movement refresh | b92a3a5de87c | commit | 78a34a73ba43d055 |
+| 2026-11-24 | Edited | PAC movement refresh | 50812c9a2410 | commit | 3f3c1bb56648536b |
+| 2026-11-24 | Edited | SEC changes refresh | e93b824f4163 | commit | ad8b1a64f78a9708 |
+| 2026-11-24 | Edited | PAC movement refresh | f38cccc910b9 | commit | 4aadd4e645028bc4 |
+| 2026-11-24 | Edited | SEC changes refresh | d392025ae4ae | commit | b12f6babfbeb9c51 |
+| 2026-11-24 | Edited | Full site refresh: SEC changes link, sky and flows from today's map | 3cb4efc593f7 | commit | e78552d1e0a887c4 |
+| 2026-11-24 | Edited | Loops rebuilt from the newest FEC files; sky and flows refreshed | 3e425d137b55 | commit | 5c28b243b92462d4 |
+| 2026-11-25 | Edited | SEC changes refresh | 14973de126f0 | commit | 434684bd4a17b60b |
+| 2026-11-25 | Edited | PAC movement refresh | 94a33ea0d884 | commit | 13af39de3545eebf |
+| 2026-11-26 | Edited | SEC changes refresh | dca30265d09d | commit | 948bdd9644bd2b24 |
+| 2026-11-26 | Edited | PAC movement refresh | e17cd7a266ac | commit | 19a53c766fb5d107 |
+| 2026-11-27 | Edited | SEC changes refresh | 10cbc5b406b8 | commit | ef1b32ef5c06a953 |
+| 2026-11-27 | Edited | PAC movement refresh | 425cae52151b | commit | dbc0eca43fd5871e |
+| 2026-11-28 | Edited | SEC changes refresh | 8c3542eea611 | commit | 0d545822c6e92309 |
+| 2026-11-28 | Edited | PAC movement refresh | a1df88933985 | commit | f4b89eafacff1ba5 |
+| 2026-11-29 | Edited | PAC movement refresh | 246d4f9642a9 | commit | 6ed8273cc52c7245 |
+| 2026-11-30 | Edited | SEC changes refresh | 11a0f580b1fc | commit | 1e9215cbe3210386 |
+| 2026-11-30 | Edited | PAC movement refresh | 31dec795ad85 | commit | dab3e7841d74fd1f |
+| 2026-11-30 | Edited | Who gives to my representative: pick a state and a member of Congress, company PAC gifts and loops | 98e86057bccf | commit | 24133b1ebbd41d53 |
+| 2026-11-30 | Edited | refresh balance | 17ce48c0084a | commit | 8f3a4ac2dcf292e5 |
+| 2026-11-30 | Edited | Weekly site refresh: sky, flows, loops | 7798e57f9270 | commit | a168931b9cbd3536 |
