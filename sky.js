@@ -1097,6 +1097,11 @@ async function entityReport(c) {
     balItems = balItems.concat(grewBackFor(c.center, grewBack || { rows: [] }));
     balItems = balItems.concat(goodbyeFor(c.center, goodbye || { rows: [] }, grewBack || { rows: [] }));
   } catch (e) { /* the list is an addition; the report stands without it */ }
+  // Filings that came long after their own event date (Josie 2026-12-04: "Yes, show them").
+  try {
+    if (STATIC && !lateNews) lateNews = await fetch('data/latenews.json').then(r => r.ok ? r.json() : { rows: [] });
+    balItems = balItems.concat(lateNewsFor(c.center, lateNews || { rows: [] }));
+  } catch (e) { /* an addition; the report stands without it */ }
   // Filings in which every filer disclaims the reported shares (Josie 2026-12-04: "Yes, show it").
   try {
     if (STATIC && !disclaimed) disclaimed = await fetch('data/disclaimed.json').then(r => r.ok ? r.json() : { rows: [] });
@@ -1179,6 +1184,18 @@ function goodbyeFor(id, d, gb) {
     `Its quarterly holdings report for ${esc(x.period)} lists ${n(x.shares_later)} shares. ` +
     `The later count can still be under five percent, for example if the company issued more shares.` +
     ` <i>Standard:</i> ${esc(d.standard || '')}. <b>Rule</b>: SEC rules. Both filings are what the rules ask for; after the last one, the stake no longer has to be reported on its own.`);
+}
+
+// Filed long after its event: the date of the event as the filer wrote it, beside the date the filing reached the SEC (section 4.4).
+let lateNews = null;
+function lateNewsFor(id, d) {
+  const what = { '13D first': 'a first Schedule 13D', '13D amendment': 'an amendment to a Schedule 13D', '13G': 'a first Schedule 13G', '13G amendment': 'an amendment to a Schedule 13G' };
+  return (d.rows || []).filter(x => x.company === id || x.holders.some(h => h.id === id)).map(x =>
+    `<b>Filed ${esc(String(x.days))} days after its event.</b> ${x.holders.map(h => esc(h.label)).join(', ')}${x.people ? ` and ${x.people} other filer${x.people === 1 ? '' : 's'}` : ''} ` +
+    `filed ${what[x.kind] || 'a Schedule 13D/13G filing'} on ${esc(x.company_label)} on ${esc(x.filed)} (<a href="${esc(x.url)}" target="_blank" rel="noopener">the filing</a>). ` +
+    `The filing gives ${esc(x.event)} as the date of the event that required it${x.quarter_end ? `; that quarter ended ${esc(x.quarter_end)}` : ''}. ` +
+    `The SEC's index shows no other Schedule 13D/13G filing by these filers on this company between the two dates.` +
+    ` <i>Standard:</i> ${esc(d.standard || '')}. <b>Rule</b>: SEC rules. The event date is as the filer wrote it. Whether the filing was late is not for this page to say.`);
 }
 
 // Filed, and disclaimed by every filer: a Schedule 13D/13G filing whose filers all say the reported shares are not theirs (section 4.4).
