@@ -1090,6 +1090,11 @@ async function entityReport(c) {
     if (!balance) balance = await fetch(STATIC ? 'data/balance.json' : '/api/balance').then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
     balItems = balanceFor(c.center, balance);
   } catch (e) { balNote = 'The Balance results could not be read just now (' + esc(e.message) + ').'; }
+  // Holders that reported falling under five percent and still list the company later (Josie 2026-12-04: "Yes, show it").
+  try {
+    if (STATIC && !goodbye) goodbye = await fetch('data/goodbye.json').then(r => r.ok ? r.json() : { rows: [] });
+    balItems = balItems.concat(goodbyeFor(c.center, goodbye || { rows: [] }));
+  } catch (e) { /* the list is an addition; the report stands without it */ }
   if (balItems.length) summary.push(`The Balance measures flag ${balItems.length} item${balItems.length === 1 ? '' : 's'} for this subject, each beside a published standard (section 4.4).`);
   summary.push(`${counts.confirmed} of the direct connections are confirmed by a second source; ${counts['not checked yet']} are not checked yet${counts.alert ? `; ${counts.alert} cite a source that has changed` : ''}.`);
   const body = `<h1>${esc(me.label)}: connections on the public record</h1>
@@ -1141,6 +1146,18 @@ ${money.size ? `<p>Amounts are the figures the filings state, summed; a record w
 }
 const moneyFmt = v => v >= 1e9 ? `$${(v / 1e9).toFixed(2)}B` : v >= 1e6 ? `$${(v / 1e6).toFixed(2)}M` : v >= 1e3 ? `$${Math.round(v / 1e3).toLocaleString()}K` : `$${Math.round(v).toLocaleString()}`;
 
+
+// Below five percent, still listed: a holder's last Schedule 13D/13G filing beside its later quarterly holdings report (section 4.4).
+let goodbye = null;
+function goodbyeFor(id, d) {
+  const n = v => Math.round(v).toLocaleString();
+  return (d.rows || []).filter(x => x.holder === id || x.company === id).map(x =>
+    `<b>Below five percent, still listed.</b> ${esc(x.holder_label)} last reported ${esc(String(x.percent))}% of ${esc(x.company_label)}` +
+    `${x.shares_then ? ' (' + n(x.shares_then) + ' shares)' : ''} as of ${esc(x.event)}, in a final <a href="${esc(x.url)}" target="_blank" rel="noopener">Schedule 13D/13G filing</a>. ` +
+    `Its quarterly holdings report for ${esc(x.period)} lists ${n(x.shares_later)} shares. ` +
+    `The later count can still be under five percent, for example if the company issued more shares.` +
+    ` <i>Standard:</i> ${esc(d.standard || '')}. <b>Rule</b>: SEC rules. Both filings are what the rules ask for; after the last one, the stake no longer has to be reported on its own.`);
+}
 
 // The Balance flags that name one entity, as report lines (section 4.4 of the entity report). r = the published balance results.
 function balanceFor(id, r) {
