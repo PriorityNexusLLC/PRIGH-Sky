@@ -1101,6 +1101,12 @@ async function entityReport(c) {
   try {
     if (!balance) balance = await fetch(STATIC ? 'data/balance.json' : '/api/balance').then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
     balItems = balanceFor(c.center, balance);
+    // the entities a single point cuts off, each named (Josie 2026-12-04: "for that single point, the entities should be listed")
+    const mark = `<!--single:${esc(c.center)}-->`;
+    if (STATIC && balItems.some(x => x.includes(mark))) {
+      const cut = (await fetch(`data/single/${shard(c.center)}.json`).then(r => r.ok ? r.json() : {}).catch(() => ({})))[c.center] || [];
+      if (cut.length) balItems = balItems.map(x => x.replace(mark + '.', `:<ul class="sub">${cut.map(m => `<li>${esc(m[1])}</li>`).join('')}</ul>`));
+    }
   } catch (e) { balNote = 'The Balance results could not be read just now (' + esc(e.message) + ').'; }
   // Holders that reported falling under five percent and still list the company later (Josie 2026-12-04: "Yes, show it").
   try {
@@ -1293,7 +1299,7 @@ function balanceFor(id, r) {
   for (const x of f(r.fund_officers, 'flags')) if (x.person === id)
     out.push(`<b>Fund-complex officer.</b> Filings report ${esc(x.label)} at ${esc(String(x.funds))} registered funds (${esc(String(x.as_officer))} as officer, ${esc(String(x.as_director))} as director)${(x.orgs || []).length ? ':<ul class="sub">' + x.orgs.map(o => `<li>${esc(o.label)}</li>`).join('') + '</ul>' : '.'}${std(r.fund_officers.standard, 'none')}`);
   for (const x of f(r.single_points, 'flags')) if (x.id === id)
-    out.push(`<b>Single point.</b> ${esc(String(x.cut_off))} entities on the map connect to the rest only through ${esc(x.label)}. <i>Standard:</i> None. This describes the shape of the mapped network, not conduct. <b>No rule</b>: no law or code sets a limit here.`);
+    out.push(`<b>Single point.</b> ${esc(String(x.cut_off))} entities on the map connect to the rest only through ${esc(x.label)}<!--single:${esc(x.id)}-->. <i>Standard:</i> None. This describes the shape of the mapped network, not conduct. <b>No rule</b>: no law or code sets a limit here.`);
   for (const x of f(r.shared_boards, 'flags')) if (x.a === id || x.b === id)
     out.push(`<b>Shared boards.</b> ${esc(x.a_label)} and ${esc(x.b_label)} share ${esc(String(Array.isArray(x.shared) ? x.shared.length : x.shared))} directors${x.same_group ? ' and are in the same industry group' : ''}.${std(r.shared_boards.standard, 'law')}`);
   const ha = r.hides_asks || {};
