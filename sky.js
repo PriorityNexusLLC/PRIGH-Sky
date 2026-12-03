@@ -1093,7 +1093,9 @@ async function entityReport(c) {
   // Holders that reported falling under five percent and still list the company later (Josie 2026-12-04: "Yes, show it").
   try {
     if (STATIC && !goodbye) goodbye = await fetch('data/goodbye.json').then(r => r.ok ? r.json() : { rows: [] });
-    balItems = balItems.concat(goodbyeFor(c.center, goodbye || { rows: [] }));
+    if (STATIC && !grewBack) grewBack = await fetch('data/grewback.json').then(r => r.ok ? r.json() : { rows: [] }).catch(() => ({ rows: [] }));
+    balItems = balItems.concat(grewBackFor(c.center, grewBack || { rows: [] }));
+    balItems = balItems.concat(goodbyeFor(c.center, goodbye || { rows: [] }, grewBack || { rows: [] }));
   } catch (e) { /* the list is an addition; the report stands without it */ }
   // Filings in which every filer disclaims the reported shares (Josie 2026-12-04: "Yes, show it").
   try {
@@ -1154,9 +1156,24 @@ const moneyFmt = v => v >= 1e9 ? `$${(v / 1e9).toFixed(2)}B` : v >= 1e6 ? `$${(v
 
 // Below five percent, still listed: a holder's last Schedule 13D/13G filing beside its later quarterly holdings report (section 4.4).
 let goodbye = null;
-function goodbyeFor(id, d) {
+let grewBack = null;
+// The two records do not agree: after a final filing under five percent, the later quarterly list is over five percent of the
+// company's own share count, and no later Schedule 13D/13G was found (Josie 2026-12-04: "Yes, show them").
+function grewBackFor(id, d) {
   const n = v => Math.round(v).toLocaleString();
   return (d.rows || []).filter(x => x.holder === id || x.company === id).map(x =>
+    `<b>The two records do not agree.</b> ${esc(x.holder_label)} last reported ${esc(String(x.percent))}% of ${esc(x.company_label)}` +
+    ` (${n(x.shares_then)} shares) as of ${esc(x.event)}, in a final <a href="${esc(x.url)}" target="_blank" rel="noopener">Schedule 13D/13G filing</a>. ` +
+    `Its quarterly holdings report for ${esc(x.period)} lists ${n(x.shares_later)} shares. ` +
+    `The company <a href="${esc(x.count_url)}" target="_blank" rel="noopener">reported</a> ${n(x.shares_outstanding)} shares outstanding as of ${esc(x.as_of)}, which makes the later count about ${esc(String(x.percent_later))}%. ` +
+    `No later Schedule 13D/13G by this holder on this company was found in the SEC's index through ${esc(d.index_through || '')}. ` +
+    `The two reports do not count the same thing: a quarterly report lists shares a manager invests, and a Schedule 13G counts shares it can vote or sell.` +
+    ` <i>Standard:</i> ${esc(d.standard || '')}. <b>Rule</b>: SEC rules. Whether a filing was owed is not for this page to say.`);
+}
+function goodbyeFor(id, d, gb) {
+  const n = v => Math.round(v).toLocaleString();
+  const shown = new Set(((gb || {}).rows || []).map(x => x.holder + '|' + x.company));
+  return (d.rows || []).filter(x => (x.holder === id || x.company === id) && !shown.has(x.holder + '|' + x.company)).map(x =>
     `<b>Below five percent, still listed.</b> ${esc(x.holder_label)} last reported ${esc(String(x.percent))}% of ${esc(x.company_label)}` +
     `${x.shares_then ? ' (' + n(x.shares_then) + ' shares)' : ''} as of ${esc(x.event)}, in a final <a href="${esc(x.url)}" target="_blank" rel="noopener">Schedule 13D/13G filing</a>. ` +
     `Its quarterly holdings report for ${esc(x.period)} lists ${n(x.shares_later)} shares. ` +
