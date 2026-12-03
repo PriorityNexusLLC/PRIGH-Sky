@@ -1112,7 +1112,7 @@ async function entityReport(c) {
   try {
     if (STATIC && !isPerson) ownTotals = (await fetch(`data/totals/${shard(c.center)}.json`).then(r => r.ok ? r.json() : {}))[c.center] || [];
   } catch (e) { /* an addition; the report stands without it */ }
-  const totalsHtml = ownTotals.length ? `<p><b>Its own filed totals.</b> Figures the organization itself filed, found by its official ID. They show its size, not money that passed between it and anyone named here.</p>` +
+  const totalsHtml = ownTotals.length ? `<p><b>Its own filed totals.</b> Figures the organization itself filed, found by its official ID. They show its size, not money that passed between it and anyone named here.${ownTotals.some(x => x.earlier) ? ' Earlier years on file are listed under the newest.' : ''}${ownTotals.some(x => x.earlier && x.kind === 'SEC financial statements') ? ' For company statements, each figure is the line the company tagged in that year’s filing; a company can tag its revenue differently from one year to the next, so two years are not always like for like. Open the filing to compare.' : ''}</p>` +
     `<table><thead><tr><th>Record</th><th>Period</th><th>Figures as filed</th><th>Source</th></tr></thead><tbody>${ownTotals.map(x =>
       `<tr><td>${esc(x.kind)}</td><td>${esc(x.period || '')}</td><td>${x.figures.map(f => `${esc(f[0])} ${f[1] < 0 ? '−' : ''}${moneyFmt(Math.abs(f[1]))}`).join('; ')}</td>` +
       `<td>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.source)}</a>` : esc(x.source)}</td></tr>`).join('')}</tbody></table>` : '';
