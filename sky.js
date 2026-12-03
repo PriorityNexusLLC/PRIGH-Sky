@@ -1102,6 +1102,11 @@ async function entityReport(c) {
     if (STATIC && !lateNews) lateNews = await fetch('data/latenews.json').then(r => r.ok ? r.json() : { rows: [] });
     balItems = balItems.concat(lateNewsFor(c.center, lateNews || { rows: [] }));
   } catch (e) { /* an addition; the report stands without it */ }
+  // One block, two names: a manager's quarterly list and a 13D/13G under another name with the same share count (Josie 2026-12-04: "Yes, show them").
+  try {
+    if (STATIC && !sameBlock) sameBlock = await fetch('data/sameblock.json').then(r => r.ok ? r.json() : { rows: [] });
+    balItems = balItems.concat(sameBlockFor(c.center, sameBlock || { rows: [] }));
+  } catch (e) { /* an addition; the report stands without it */ }
   // Filings in which every filer disclaims the reported shares (Josie 2026-12-04: "Yes, show it").
   try {
     if (STATIC && !disclaimed) disclaimed = await fetch('data/disclaimed.json').then(r => r.ok ? r.json() : { rows: [] });
@@ -1184,6 +1189,20 @@ function goodbyeFor(id, d, gb) {
     `Its quarterly holdings report for ${esc(x.period)} lists ${n(x.shares_later)} shares. ` +
     `The later count can still be under five percent, for example if the company issued more shares.` +
     ` <i>Standard:</i> ${esc(d.standard || '')}. <b>Rule</b>: SEC rules. Both filings are what the rules ask for; after the last one, the stake no longer has to be reported on its own.`);
+}
+
+// Same block, filed under another name: the share count in a manager's quarterly list beside the same count in a 13D/13G by other filers (section 4.4).
+let sameBlock = null;
+function sameBlockFor(id, d) {
+  const n = v => Math.round(v).toLocaleString();
+  return (d.rows || []).filter(x => x.company === id || x.manager_node === id || x.filers.some(f => f.id === id)).map(x =>
+    `<b>Same block, filed under another name.</b> ${esc(x.manager)}'s <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${esc(x.manager_cik)}&type=13F-HR" target="_blank" rel="noopener">quarterly holdings report</a> ` +
+    `for ${esc(x.period || '')} lists ${n(x.shares_listed)} shares of ${esc(x.company_label)}, about ${esc(String(x.percent))}% of the company's ${n(x.shares_outstanding)} shares. ` +
+    `A <a href="${esc(x.url)}" target="_blank" rel="noopener">Schedule 13D/13G filing</a> dated ${esc(x.filed || '')} by ${x.filers.map(f => esc(f.label)).join(', ')}` +
+    `${x.people ? ` and ${x.people} other filer${x.people === 1 ? '' : 's'}` : ''} reports ${n(x.shares_filed)} shares. ` +
+    `No Schedule 13D/13G on this company was found under the manager's own name or SEC number. ` +
+    `The match is by share count only; neither record is quoted here as saying the two are one owner.` +
+    ` <i>Standard:</i> ${esc(d.standard || '')}. <b>Rule</b>: SEC rules. Both filings are what the rules ask for; a reader looking for the manager's name would not find the block under it.`);
 }
 
 // Filed long after its event: the date of the event as the filer wrote it, beside the date the filing reached the SEC (section 4.4).
