@@ -1021,10 +1021,12 @@ const MONEY_TYPES = {
   CORPORATE_PAC_CONTRIBUTED_TO: 'company PAC contributions', LOBBYIST_CONTRIBUTED_TO: "lobbyists' contributions", REGISTRANT_PAC_CONTRIBUTED_TO: "lobbying firms' PAC contributions",
   FEDERAL_CONTRACTOR_FOR: 'federal contracts', FEDERAL_GRANT_FROM: 'federal grants', GRANT_FROM: 'grants', LOBBIES_FOR: 'lobbying (reported income)',
   TRADED_SECURITIES_OF: 'reported trades in its securities', HOLDS_INTEREST_IN: 'disclosed holdings in it', INCOME_FROM: 'disclosed income from it', FOUNDATION_GRANT_TO: 'foundation grants',
+  // the names the map itself uses for these records (2026-12-04: 7,458 entries had money on the map that this section did not read)
+  LOAN_FROM: 'government-backed loans (SBA records)', FEDERAL_GRANT_RECIPIENT_OF: 'federal grants', GRANT_TO: 'foundation grants',
 };
 const amountIn = t => { const m = /\$([\d,]+(?:\.\d+)?)/.exec(t || ''); return m ? parseFloat(m[1].replace(/,/g, '')) : null; };
 const ROLE_TYPES = new Set(['DIRECTOR_OF', 'OFFICER_OF', 'POSITION_AT', 'OFFICIAL_OF', 'REPRESENTATIVE_IN', 'SENATOR_IN', 'COMMITTEE_MEMBER_OF', 'TEN_PERCENT_OWNER_OF', 'BENEFICIAL_OWNER_OF', 'TRUSTEE_OF', 'MEMBER_OF']);
-const TO_SOURCE = new Set(['LOBBIES_FOR', 'FEDERAL_CONTRACTOR_FOR', 'FEDERAL_GRANT_FROM', 'GRANT_FROM']);   // the money runs toward the edge's source (the firm, the contractor, the grantee)
+const TO_SOURCE = new Set(['LOBBIES_FOR', 'FEDERAL_CONTRACTOR_FOR', 'FEDERAL_GRANT_FROM', 'GRANT_FROM', 'LOAN_FROM', 'FEDERAL_GRANT_RECIPIENT_OF']);   // the money runs toward the edge's source (the firm, the contractor, the grantee)
 const NOT_MONEY_TO = new Set(['TRADED_SECURITIES_OF', 'HOLDS_INTEREST_IN', 'INCOME_FROM']);                                                     // the value of trades: neither paid nor received by the company
 async function entityReport(c) {
   const me = c.byId.get(c.center), isPerson = me.person;
@@ -1135,7 +1137,7 @@ ${direct.length ? `<table><thead><tr><th>What the filings report</th><th>Status<
 <h3>4.2 Organizations linked through a shared person (${links.length})</h3>
 ${links.length ? `<table><thead><tr><th>Pair</th><th>Through</th><th>Sectors</th><th>Filings</th></tr></thead><tbody>${links.slice(0, 300).map(linkRow).join('')}</tbody></table>${links.length > 300 ? `<p class="meta">${links.length - 300} more pairs not listed.</p>` : ''}` : '<p>None on record.</p>'}
 <h3>4.3 Money on the record</h3>
-${money.size ? `<p>Amounts are the figures the filings state, summed; a record without a stated amount is counted but adds nothing to the sum. "In" is money this entity received; "out" is money it paid or gave.</p><table><thead><tr><th>Kind</th><th>Records</th><th>With an amount</th><th>In</th><th>Out</th><th>Largest</th></tr></thead><tbody>${moneyRows.join('')}</tbody></table>` : '<p>No money records on file for this entity: no contributions, contracts, grants, lobbying income or reported trades in the filings read.</p>'}
+${money.size ? `<p>Amounts are the figures the filings state, summed; a record without a stated amount is counted but adds nothing to the sum. "In" is money this entity received; "out" is money it paid or gave.</p><table><thead><tr><th>Kind</th><th>Records</th><th>With an amount</th><th>In</th><th>Out</th><th>Largest</th></tr></thead><tbody>${moneyRows.join('')}</tbody></table>` : '<p>No money records on file for this entity: no contributions, contracts, grants, loans, lobbying income or reported trades in the filings read.</p>'}
 <h3>4.4 Balance measures</h3>${balItems.length ? `<p>What the Balance measures show for this subject, each beside its published standard. Each standard says what it is: a rule (a law, or a stock exchange’s listing rule), a suggestion (advice or a code), a permission, or no rule at all. A flag is a signal for review, not a finding of wrongdoing.</p><ul>${balItems.map(x => `<li>${x}</li>`).join('')}</ul>` : `<p>${balNote || 'None of the flags on the published Balance lists name this subject.'}</p>`}
 <p class="meta">Measured on the whole map${balance && balance.generated ? ', generated ' + esc(balance.generated) : ''}. Four of the lists show only the largest cases (single points, shared boards, withheld contract terms, records requests), so absent here is not the same as clear. Concentration and common owners of rivals are measured by sector, not by entity: see the Balance tab. Why each standard is marked as a rule or a suggestion: <a href="https://prioritynexusllc.org/accountability-check/#rules-or-suggestions">Rules or suggestions?</a></p>
 <h2>5. Limits</h2><ul>
