@@ -1095,6 +1095,11 @@ async function entityReport(c) {
     if (STATIC && !goodbye) goodbye = await fetch('data/goodbye.json').then(r => r.ok ? r.json() : { rows: [] });
     balItems = balItems.concat(goodbyeFor(c.center, goodbye || { rows: [] }));
   } catch (e) { /* the list is an addition; the report stands without it */ }
+  // Filings in which every filer disclaims the reported shares (Josie 2026-12-04: "Yes, show it").
+  try {
+    if (STATIC && !disclaimed) disclaimed = await fetch('data/disclaimed.json').then(r => r.ok ? r.json() : { rows: [] });
+    balItems = balItems.concat(disclaimedFor(c.center, disclaimed || { rows: [] }));
+  } catch (e) { /* an addition; the report stands without it */ }
   if (balItems.length) summary.push(`The Balance measures flag ${balItems.length} item${balItems.length === 1 ? '' : 's'} for this subject, each beside a published standard (section 4.4).`);
   summary.push(`${counts.confirmed} of the direct connections are confirmed by a second source; ${counts['not checked yet']} are not checked yet${counts.alert ? `; ${counts.alert} cite a source that has changed` : ''}.`);
   const body = `<h1>${esc(me.label)}: connections on the public record</h1>
@@ -1157,6 +1162,25 @@ function goodbyeFor(id, d) {
     `Its quarterly holdings report for ${esc(x.period)} lists ${n(x.shares_later)} shares. ` +
     `The later count can still be under five percent, for example if the company issued more shares.` +
     ` <i>Standard:</i> ${esc(d.standard || '')}. <b>Rule</b>: SEC rules. Both filings are what the rules ask for; after the last one, the stake no longer has to be reported on its own.`);
+}
+
+// Filed, and disclaimed by every filer: a Schedule 13D/13G filing whose filers all say the reported shares are not theirs (section 4.4).
+let disclaimed = null;
+function disclaimedFor(id, d) {
+  const tail = ` <i>Standard:</i> ${esc(d.standard || '')}. <b>Permission</b>: a rule that lets a filer say this. Each filing is what the rule allows; it names who reports the shares, and no filer says the shares are its own.`;
+  const link = x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">Schedule 13D/13G filing</a>`;
+  const out = [];
+  for (const x of (d.rows || [])) if (x.company === id)
+    out.push(`<b>Filed, and disclaimed by every filer.</b> ${x.holders.map(h => `${esc(h.label)} (${esc(String(h.percent))}%)`).join(', ')} reported shares of ${esc(x.company_label)} in a ${link(x)} dated ${esc(x.filed || '')}. The filing says: ${esc(x.says)}${tail}`);
+  const mine = (d.rows || []).filter(x => x.company !== id && x.holders.some(h => h.id === id));
+  if (mine.length > 3) {
+    const me = mine[0].holders.find(h => h.id === id);
+    out.push(`<b>Filed, and disclaimed by every filer.</b> ${esc(me.label)} reported shares of ${mine.length} companies in Schedule 13D/13G filings in which every filer disclaims them: ${mine.slice(0, 12).map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.company_label)}</a>`).join(', ')}${mine.length > 12 ? `, and ${mine.length - 12} more` : ''}. Each filing says: ${esc(mine[0].says)}${tail}`);
+  } else for (const x of mine) {
+    const me = x.holders.find(h => h.id === id);
+    out.push(`<b>Filed, and disclaimed by every filer.</b> ${esc(me.label)} reported ${esc(String(me.percent))}% of ${esc(x.company_label)} in a ${link(x)} dated ${esc(x.filed || '')}. The filing says: ${esc(x.says)}${tail}`);
+  }
+  return out;
 }
 
 // The Balance flags that name one entity, as report lines (section 4.4 of the entity report). r = the published balance results.
