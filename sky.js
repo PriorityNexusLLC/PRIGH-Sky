@@ -1076,9 +1076,17 @@ async function entityReport(c) {
     return `<tr class="${e.active ? '' : 'ended'}"><td>Filings report <b>${esc(holder.label || '')}</b> as ${esc(roleWord(e))} of <b>${esc(org.label || '')}</b></td><td>${e.active ? 'current' : 'ended'}</td><td>${esc(e.date || '')}</td><td>${esc(e.source || '')}</td><td class="p-${esc(e.proof).replace(/ /g, '-')}">${esc(e.proof)}</td><td>${e.url ? `<a href="${esc(e.url)}">filing</a>` : 'no link on file'}</td></tr>`; };
   const linkRow = l => { const A = c.byId.get(l.a) || {}, B = c.byId.get(l.b) || {}, P = c.byId.get(l.p) || {};
     return `<tr><td><b>${esc(A.label)}</b> and <b>${esc(B.label)}</b></td><td>${esc(P.label)}: ${esc(roleWord(l.e1))} at the first, ${esc(roleWord(l.e2))} at the second</td><td>${crosses(l) ? 'crosses sectors (' + esc([...doms(l.a)].join('')) + ' / ' + esc([...doms(l.b)].join('')) + ')' : 'within a sector'}</td><td>${l.e1.url ? `<a href="${esc(l.e1.url)}">filing</a>` : ''} ${l.e2.url ? `<a href="${esc(l.e2.url)}">filing</a>` : ''}</td></tr>`; };
-  const moneyRows = [...money.entries()].sort((a, b) => (b[1].in + b[1].out) - (a[1].in + a[1].out)).map(([kind, m]) => {
+  // Funded projects: contracts, grants and loans under one heading, each row still saying which kind (Josie 2026-12-04: "Yes, with loans").
+  const FUNDED = new Set(['federal contracts', 'federal grants', 'grants', 'foundation grants', 'government-backed loans (SBA records)']);
+  const moneySorted = [...money.entries()].sort((a, b) => (b[1].in + b[1].out) - (a[1].in + a[1].out));
+  const funded = moneySorted.filter(([k]) => FUNDED.has(k));
+  const fundedHead = funded.length ? [`<tr><td colspan="6"><b>Funded projects</b> (contracts, grants and loans): ${funded.reduce((a, [, m]) => a + m.n, 0)} record${funded.reduce((a, [, m]) => a + m.n, 0) === 1 ? '' : 's'}` +
+    `${funded.some(([, m]) => m.in) ? `; in ${esc(moneyFmt(funded.reduce((a, [, m]) => a + m.in, 0)))}` : ''}${funded.some(([, m]) => m.out) ? `; out ${esc(moneyFmt(funded.reduce((a, [, m]) => a + m.out, 0)))}` : ''}. ` +
+    `A contract buys something, a grant pays for a purpose, a loan is owed back unless it is forgiven; each row says which it is.</td></tr>`] : [];
+  const otherHead = funded.length && moneySorted.length > funded.length ? ['<tr><td colspan="6"><b>Other money on the record</b></td></tr>'] : [];
+  const moneyRows = fundedHead.concat(funded.map(x => ['f', x]), otherHead, moneySorted.filter(([k]) => !FUNDED.has(k)).map(x => ['o', x])).map(r => typeof r === 'string' ? r : (([kind, m]) => {
     const top = m.top.sort((a, b) => b[0] - a[0]).slice(0, 5).map(([a, l, d, u]) => `${d === 'out' ? 'to' : d === 'in' ? 'from' : 'by'} ${esc(l)} ${esc(moneyFmt(a))}${u ? ` (<a href="${esc(u)}">filing</a>)` : ''}`).join('; ');
-    return `<tr><td>${esc(kind)}${m.value ? ' (value of trades, not money to or from it)' : ''}</td><td>${m.n}</td><td>${m.stated} of ${m.n}</td><td>${m.in ? esc(moneyFmt(m.in)) : '—'}</td><td>${m.out ? esc(moneyFmt(m.out)) : '—'}</td><td>${top}</td></tr>`; });
+    return `<tr><td>${esc(kind)}${m.value ? ' (value of trades, not money to or from it)' : ''}</td><td>${m.n}</td><td>${m.stated} of ${m.n}</td><td>${m.in ? esc(moneyFmt(m.in)) : '—'}</td><td>${m.out ? esc(moneyFmt(m.out)) : '—'}</td><td>${top}</td></tr>`; })(r[1]));
   const moneyTotal = [...money.values()].reduce((a, m) => a + m.in + m.out, 0);
   const summary = [`Public filings on record connect <b>${esc(me.label)}</b> to ${direct.length} ${isPerson ? 'organizations' : 'organizations and people'} directly (${cur} current, ${direct.length - cur} ended).`];
   if (links.length) summary.push(isPerson
