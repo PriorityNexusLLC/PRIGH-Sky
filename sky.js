@@ -1099,6 +1099,15 @@ async function entityReport(c) {
     balItems = balItems.concat(grewBackFor(c.center, grewBack || { rows: [] }));
     balItems = balItems.concat(goodbyeFor(c.center, goodbye || { rows: [] }, grewBack || { rows: [] }));
   } catch (e) { /* the list is an addition; the report stands without it */ }
+  // The organization's own filed totals, by its official ID (Josie 2026-12-04: "Yes, add them").
+  let ownTotals = [];
+  try {
+    if (STATIC && !isPerson) ownTotals = (await fetch(`data/totals/${shard(c.center)}.json`).then(r => r.ok ? r.json() : {}))[c.center] || [];
+  } catch (e) { /* an addition; the report stands without it */ }
+  const totalsHtml = ownTotals.length ? `<p><b>Its own filed totals.</b> Figures the organization itself filed, found by its official ID. They show its size, not money that passed between it and anyone named here.</p>` +
+    `<table><thead><tr><th>Record</th><th>Period</th><th>Figures as filed</th><th>Source</th></tr></thead><tbody>${ownTotals.map(x =>
+      `<tr><td>${esc(x.kind)}</td><td>${esc(x.period || '')}</td><td>${x.figures.map(f => `${esc(f[0])} ${f[1] < 0 ? '−' : ''}${moneyFmt(Math.abs(f[1]))}`).join('; ')}</td>` +
+      `<td>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.source)}</a>` : esc(x.source)}</td></tr>`).join('')}</tbody></table>` : '';
   // Filings that came long after their own event date (Josie 2026-12-04: "Yes, show them").
   try {
     if (STATIC && !lateNews) lateNews = await fetch('data/latenews.json').then(r => r.ok ? r.json() : { rows: [] });
@@ -1137,8 +1146,8 @@ ${direct.length ? `<table><thead><tr><th>What the filings report</th><th>Status<
 <h3>4.2 Organizations linked through a shared person (${links.length})</h3>
 ${links.length ? `<table><thead><tr><th>Pair</th><th>Through</th><th>Sectors</th><th>Filings</th></tr></thead><tbody>${links.slice(0, 300).map(linkRow).join('')}</tbody></table>${links.length > 300 ? `<p class="meta">${links.length - 300} more pairs not listed.</p>` : ''}` : '<p>None on record.</p>'}
 <h3>4.3 Money on the record</h3>
-${money.size ? `<p>Amounts are the figures the filings state, summed; a record without a stated amount is counted but adds nothing to the sum. "In" is money this entity received; "out" is money it paid or gave.</p><table><thead><tr><th>Kind</th><th>Records</th><th>With an amount</th><th>In</th><th>Out</th><th>Largest</th></tr></thead><tbody>${moneyRows.join('')}</tbody></table>` : '<p>No money records on file for this entity: no contributions, contracts, grants, loans, lobbying income or reported trades in the filings read.</p>'}
-<h3>4.4 Balance measures</h3>${balItems.length ? `<p>What the Balance measures show for this subject, each beside its published standard. Each standard says what it is: a rule (a law, or a stock exchange’s listing rule), a suggestion (advice or a code), a permission, or no rule at all. A flag is a signal for review, not a finding of wrongdoing.</p><ul>${balItems.map(x => `<li>${x}</li>`).join('')}</ul>` : `<p>${balNote || 'None of the flags on the published Balance lists name this subject.'}</p>`}
+${money.size ? `<p>Amounts are the figures the filings state, summed; a record without a stated amount is counted but adds nothing to the sum. "In" is money this entity received; "out" is money it paid or gave.</p><table><thead><tr><th>Kind</th><th>Records</th><th>With an amount</th><th>In</th><th>Out</th><th>Largest</th></tr></thead><tbody>${moneyRows.join('')}</tbody></table>` : '<p>No money records between this entity and another on file: no contributions, contracts, grants, loans, lobbying income or reported trades in the filings read.</p>'}
+${totalsHtml}<h3>4.4 Balance measures</h3>${balItems.length ? `<p>What the Balance measures show for this subject, each beside its published standard. Each standard says what it is: a rule (a law, or a stock exchange’s listing rule), a suggestion (advice or a code), a permission, or no rule at all. A flag is a signal for review, not a finding of wrongdoing.</p><ul>${balItems.map(x => `<li>${x}</li>`).join('')}</ul>` : `<p>${balNote || 'None of the flags on the published Balance lists name this subject.'}</p>`}
 <p class="meta">Measured on the whole map${balance && balance.generated ? ', generated ' + esc(balance.generated) : ''}. Four of the lists show only the largest cases (single points, shared boards, withheld contract terms, records requests), so absent here is not the same as clear. Concentration and common owners of rivals are measured by sector, not by entity: see the Balance tab. Why each standard is marked as a rule or a suggestion: <a href="https://prioritynexusllc.org/accountability-check/#rules-or-suggestions">Rules or suggestions?</a></p>
 <h2>5. Limits</h2><ul>
 <li>${noUrl} of ${direct.length} direct connections carry no filing link on this copy; they are shown but should be read as unverified here.</li>
