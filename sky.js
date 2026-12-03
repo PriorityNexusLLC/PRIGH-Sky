@@ -1064,7 +1064,8 @@ async function entityReport(c) {
     const toSource = TO_SOURCE.has(e.type);
     const dir = NOT_MONEY_TO.has(e.type) ? 'value' : ((e.s === c.center) !== toSource ? 'out' : 'in');
     const m = money.get(kind) || { n: 0, stated: 0, out: 0, in: 0, value: 0, top: [] };
-    m.n++; if (amt != null) { m.stated++; m[dir] += amt; m.top.push([amt, (other(e) || {}).label || '', dir, e.url]); }
+    m.n++; if (amt != null) { m.stated++; m[dir] += amt; }
+    m.top.push([amt, (other(e) || {}).label || '', dir, e.url]);            // every record is listed, with or without an amount (Josie 2026-12-04: the report to print gives full lists)
     money.set(kind, m);
   }
   const sources = [...new Set(direct.map(e => e.source).filter(Boolean))].sort();
@@ -1085,7 +1086,7 @@ async function entityReport(c) {
     `A contract buys something, a grant pays for a purpose, a loan is owed back unless it is forgiven; each row says which it is.</td></tr>`] : [];
   const otherHead = funded.length && moneySorted.length > funded.length ? ['<tr><td colspan="6"><b>Other money on the record</b></td></tr>'] : [];
   const moneyRows = fundedHead.concat(funded.map(x => ['f', x]), otherHead, moneySorted.filter(([k]) => !FUNDED.has(k)).map(x => ['o', x])).map(r => typeof r === 'string' ? r : (([kind, m]) => {
-    const top = m.top.sort((a, b) => b[0] - a[0]).slice(0, 5).map(([a, l, d, u]) => `${d === 'out' ? 'to' : d === 'in' ? 'from' : 'by'} ${esc(l)} ${esc(moneyFmt(a))}${u ? ` (<a href="${esc(u)}">filing</a>)` : ''}`).join('; ');
+    const top = m.top.sort((a, b) => (b[0] == null ? -1 : b[0]) - (a[0] == null ? -1 : a[0])).map(([a, l, d, u]) => `${d === 'out' ? 'to' : d === 'in' ? 'from' : 'by'} ${esc(l)} ${a == null ? 'amount not filed' : esc(moneyFmt(a))}${u ? ` (<a href="${esc(u)}">filing</a>)` : ''}`).join('; ');
     return `<tr><td>${esc(kind)}${m.value ? ' (value of trades, not money to or from it)' : ''}</td><td>${m.n}</td><td>${m.stated} of ${m.n}</td><td>${m.in ? esc(moneyFmt(m.in)) : '—'}</td><td>${m.out ? esc(moneyFmt(m.out)) : '—'}</td><td>${top}</td></tr>`; })(r[1]));
   const moneyTotal = [...money.values()].reduce((a, m) => a + m.in + m.out, 0);
   const summary = [`Public filings on record connect <b>${esc(me.label)}</b> to ${direct.length} ${isPerson ? 'organizations' : 'organizations and people'} directly (${cur} current, ${direct.length - cur} ended).`];
@@ -1152,9 +1153,9 @@ async function entityReport(c) {
 <h3>4.1 Direct connections (${direct.length})</h3>
 ${direct.length ? `<table><thead><tr><th>What the filings report</th><th>Status</th><th>Latest filing</th><th>Source</th><th>Checked</th><th>Filing</th></tr></thead><tbody>${direct.map(row).join('')}</tbody></table>` : '<p>No verified connections on record.</p>'}
 <h3>4.2 Organizations linked through a shared person (${links.length})</h3>
-${links.length ? `<table><thead><tr><th>Pair</th><th>Through</th><th>Sectors</th><th>Filings</th></tr></thead><tbody>${links.slice(0, 300).map(linkRow).join('')}</tbody></table>${links.length > 300 ? `<p class="meta">${links.length - 300} more pairs not listed.</p>` : ''}` : '<p>None on record.</p>'}
+${links.length ? `<table><thead><tr><th>Pair</th><th>Through</th><th>Sectors</th><th>Filings</th></tr></thead><tbody>${links.map(linkRow).join('')}</tbody></table>` : '<p>None on record.</p>'}
 <h3>4.3 Money on the record</h3>
-${money.size ? `<p>Amounts are the figures the filings state, summed; a record without a stated amount is counted but adds nothing to the sum. "In" is money this entity received; "out" is money it paid or gave.</p><table><thead><tr><th>Kind</th><th>Records</th><th>With an amount</th><th>In</th><th>Out</th><th>Largest</th></tr></thead><tbody>${moneyRows.join('')}</tbody></table>` : '<p>No money records between this entity and another on file: no contributions, contracts, grants, loans, lobbying income or reported trades in the filings read.</p>'}
+${money.size ? `<p>Amounts are the figures the filings state, summed; a record without a stated amount is counted but adds nothing to the sum. "In" is money this entity received; "out" is money it paid or gave.</p><table><thead><tr><th>Kind</th><th>Records</th><th>With an amount</th><th>In</th><th>Out</th><th>Every record, largest first</th></tr></thead><tbody>${moneyRows.join('')}</tbody></table>` : '<p>No money records between this entity and another on file: no contributions, contracts, grants, loans, lobbying income or reported trades in the filings read.</p>'}
 ${totalsHtml}<h3>4.4 Balance measures</h3>${balItems.length ? `<p>What the Balance measures show for this subject, each beside its published standard. Each standard says what it is: a rule (a law, or a stock exchange’s listing rule), a suggestion (advice or a code), a permission, or no rule at all. A flag is a signal for review, not a finding of wrongdoing.</p><ul>${balItems.map(x => `<li>${x}</li>`).join('')}</ul>` : `<p>${balNote || 'None of the flags on the published Balance lists name this subject.'}</p>`}
 <p class="meta">Measured on the whole map${balance && balance.generated ? ', generated ' + esc(balance.generated) : ''}. Four of the lists show only the largest cases (single points, shared boards, withheld contract terms, records requests), so absent here is not the same as clear. Concentration and common owners of rivals are measured by sector, not by entity: see the Balance tab. Why each standard is marked as a rule or a suggestion: <a href="https://prioritynexusllc.org/accountability-check/#rules-or-suggestions">Rules or suggestions?</a></p>
 <h2>5. Limits</h2><ul>
@@ -1247,7 +1248,7 @@ function disclaimedFor(id, d) {
   const mine = (d.rows || []).filter(x => x.company !== id && x.holders.some(h => h.id === id));
   if (mine.length > 3) {
     const me = mine[0].holders.find(h => h.id === id);
-    out.push(`<b>Filed, and disclaimed by every filer.</b> ${esc(me.label)} reported shares of ${mine.length} companies in Schedule 13D/13G filings in which every filer disclaims them: ${mine.slice(0, 12).map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.company_label)}</a>`).join(', ')}${mine.length > 12 ? `, and ${mine.length - 12} more` : ''}. Each filing says: ${esc(mine[0].says)}${tail}`);
+    out.push(`<b>Filed, and disclaimed by every filer.</b> ${esc(me.label)} reported shares of ${mine.length} companies in Schedule 13D/13G filings in which every filer disclaims them: ${mine.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.company_label)}</a>`).join(', ')}. Each filing says: ${esc(mine[0].says)}${tail}`);
   } else for (const x of mine) {
     const me = x.holders.find(h => h.id === id);
     out.push(`<b>Filed, and disclaimed by every filer.</b> ${esc(me.label)} reported ${esc(String(me.percent))}% of ${esc(x.company_label)} in a ${link(x)} dated ${esc(x.filed || '')}. The filing says: ${esc(x.says)}${tail}`);
