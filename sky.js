@@ -1,7 +1,7 @@
 // PRIGH sky: the whole map as stars in three dimensions on one canvas (no libraries), and a constellation for any
 // star you pick. Positions come fixed from /api/sky (domains as balls on a globe; hubs at each core). Only drawing
 // happens here, so fifty thousand stars cost nothing; a constellation runs a small force layout on a few hundred.
-// Flat by default (Josie 2026-10-27, "the pointer system is still a mess"): drag moves the picture, the wheel and the + / -
+// Flat by default (the founder 2026-10-27, "the pointer system is still a mess"): drag moves the picture, the wheel and the + / -
 // buttons zoom from the middle of the view, arrow keys move, 0 fits everything. Orbiting in 3D is a switch ("3D"), off by default.
 const css = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim();
 const DOMS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'X'];
@@ -99,7 +99,7 @@ async function load() {
   chips.addEventListener('click', ev => {
     const b = ev.target.closest('[data-dom]'); if (!b) return;
     const d = b.dataset.dom;
-    if (!ev.shiftKey) {                                              // a click flies to that galaxy (Josie 2026-10-27: the outer ones were out of reach); Shift+click dims it
+    if (!ev.shiftKey) {                                              // a click flies to that galaxy (the founder 2026-10-27: the outer ones were out of reach); Shift+click dims it
       const m = domainMarks.find(x => x.d === d); if (m && mode === 'sky' && !picture()) { dimmed.delete(d); flyTo(m); chips.querySelectorAll('.chip').forEach(c => c.classList.toggle('off', dimmed.has(c.dataset.dom))); dirty = true; }
       return;
     }
@@ -153,7 +153,7 @@ function fitAll() {
 let home = null;
 // Zoom from the middle of the view (the pointer plays no part): zooming in grows the picture in place; zooming out
 // shrinks it and, step by step, slides it back toward the starting view, so a full zoom out ends exactly where the
-// sky began (Josie 2026-10-28: "when we scroll out it centers the map along the way so it looks like it did from the
+// sky began (the founder 2026-10-28: "when we scroll out it centers the map along the way so it looks like it did from the
 // beginning"). Pinch on a phone still zooms between the fingers.
 const zoom = (f, mx, my) => {
   const before = cam.dist, after = Math.min(home && mode === 'sky' ? home.dist : 60000, Math.max(60, cam.dist / f)), k = before / after;   // never further out than the starting view
@@ -545,7 +545,7 @@ canvas.addEventListener('pointerup', e => {
   drag = null; canvas.classList.remove('grabbing');
   letGo(e);
 });
-canvas.addEventListener('wheel', e => { e.preventDefault(); if (mode === 'sky' && picture()) return; const f = Math.exp(-e.deltaY * 0.0012); if (f > 1) zoom(f, e.clientX, e.clientY); else zoom(f); }, { passive: false });   // in: toward the pointer; out: from the middle, drifting home (Josie 2026-10-28)
+canvas.addEventListener('wheel', e => { e.preventDefault(); if (mode === 'sky' && picture()) return; const f = Math.exp(-e.deltaY * 0.0012); if (f > 1) zoom(f, e.clientX, e.clientY); else zoom(f); }, { passive: false });   // in: toward the pointer; out: from the middle, drifting home (the founder 2026-10-28)
 canvas.addEventListener('dblclick', e => {                        // center the view on that spot and come closer (the one pointer-placed move)
   if (mode === 'sky' && picture()) return;
   const W = window.innerWidth, H = window.innerHeight;
@@ -669,7 +669,7 @@ load().then(() => {
 
 
 // ------------------------------------------------------------ flows: the groups around a circle, the bands between them
-// Josie, 2026-10-22: individuals and companies never mattered, the money and the connections do. So this picture has no
+// the founder, 2026-10-22: individuals and companies never mattered, the money and the connections do. So this picture has no
 // stars. The ten groups (domains) sit around a circle; a band is money or a person moving from one group to another,
 // drawn from the filed records already on the map (/api/flows aggregates them once per map version). Its thickness is
 // how much: dollars where the filings state them (one money kind chosen), the number of records otherwise. Click a band
@@ -860,7 +860,7 @@ async function openBand(b, offset = 0, into = null) {
 
 
 // ------------------------------------------------------------ loops: a company lobbied a bill, a member introduced it, the company's PAC gave
-// Josie, 2026-10-23: the circle, by the records. Three filed records that never share a page: the company's lobbying
+// the founder, 2026-10-23: the circle, by the records. Three filed records that never share a page: the company's lobbying
 // filing (LDA) names a bill; the bill's own record (GovInfo) names its sponsor; the company's PAC (FEC Schedule B) gave
 // to that member. /api/loops serves the dry-run join (src/maintenance/pac_sponsor_join.py). Companies left, bills in the
 // middle, members right; the arc over the top is the gift, as wide as it was. Omnibus vehicles are kept apart.
@@ -1004,7 +1004,7 @@ function openLoop(l) {
 
 
 // ------------------------------------------------------------ the read-only report (public copy): built here from the filed records, nothing sent anywhere
-// Josie 2026-10-23: the same shape as the drafted reports (Summary, Scope, Method, Findings, Limits, reply, Sources, Integrity),
+// the founder 2026-10-23: the same shape as the drafted reports (Summary, Scope, Method, Findings, Limits, reply, Sources, Integrity),
 // held to the three cores without saying so; every kind of connection, the money trail beside the roles; no waiting period.
 const GATES = [
   ['Identity', 'Official ID', 'every organization and person is tied to a registry identifier (SEC CIK, GLEIF LEI, IRS EIN, Bioguide, agency code)'],
@@ -1029,7 +1029,7 @@ const ROLE_TYPES = new Set(['DIRECTOR_OF', 'OFFICER_OF', 'POSITION_AT', 'OFFICIA
 const TO_SOURCE = new Set(['LOBBIES_FOR', 'FEDERAL_CONTRACTOR_FOR', 'FEDERAL_GRANT_FROM', 'GRANT_FROM', 'LOAN_FROM', 'FEDERAL_GRANT_RECIPIENT_OF']);   // the money runs toward the edge's source (the firm, the contractor, the grantee)
 const NOT_MONEY_TO = new Set(['TRADED_SECURITIES_OF', 'HOLDS_INTEREST_IN', 'INCOME_FROM']);                                                     // the value of trades: neither paid nor received by the company
 async function entityReport(c) {
-  // The picture keeps to the 400 best-connected names; the report reads every connection (full lists, Josie 2026-12-04).
+  // The picture keeps to the 400 best-connected names; the report reads every connection (full lists, the founder 2026-12-04).
   if (STATIC && c.nodes.length >= 400) { const full = await staticConstellation(c.center, 1, true).catch(() => null); if (full) { full.byId = new Map(full.nodes.map(n => [n.id, n])); c = full; } }
   const me = c.byId.get(c.center), isPerson = me.person;
   const other = e => c.byId.get(e.s === c.center ? e.t : e.s);
@@ -1067,7 +1067,7 @@ async function entityReport(c) {
     const dir = NOT_MONEY_TO.has(e.type) ? 'value' : ((e.s === c.center) !== toSource ? 'out' : 'in');
     const m = money.get(kind) || { n: 0, stated: 0, out: 0, in: 0, value: 0, top: [] };
     m.n++; if (amt != null) { m.stated++; m[dir] += amt; }
-    m.top.push([amt, (other(e) || {}).label || '', dir, e.url]);            // every record is listed, with or without an amount (Josie 2026-12-04: the report to print gives full lists)
+    m.top.push([amt, (other(e) || {}).label || '', dir, e.url]);            // every record is listed, with or without an amount (the founder 2026-12-04: the report to print gives full lists)
     money.set(kind, m);
   }
   const sources = [...new Set(direct.map(e => e.source).filter(Boolean))].sort();
@@ -1080,7 +1080,7 @@ async function entityReport(c) {
     return `<tr class="${e.active ? '' : 'ended'}"><td>Filings report <b>${esc(holder.label || '')}</b>: ${esc(typeWord(e))} <b>${esc(org.label || '')}</b>${e.role && !e.role.toLowerCase().startsWith(typeWord(e)) ? '. ' + esc(e.role) : ''}</td><td>${e.active ? 'current' : 'ended'}</td><td>${esc(e.date || '')}</td><td>${esc(e.source || '')}</td><td class="p-${esc(e.proof).replace(/ /g, '-')}">${esc(e.proof)}</td><td>${e.url ? `<a href="${esc(e.url)}">filing</a>` : 'no link on file'}</td></tr>`; };
   const linkRow = l => { const A = c.byId.get(l.a) || {}, B = c.byId.get(l.b) || {}, P = c.byId.get(l.p) || {};
     return `<tr><td><b>${esc(A.label)}</b> and <b>${esc(B.label)}</b></td><td>${esc(P.label)}: ${esc(roleWord(l.e1))} at the first, ${esc(roleWord(l.e2))} at the second</td><td>${crosses(l) ? 'crosses sectors (' + esc([...doms(l.a)].join('')) + ' / ' + esc([...doms(l.b)].join('')) + ')' : 'within a sector'}</td><td>${l.e1.url ? `<a href="${esc(l.e1.url)}">filing</a>` : ''} ${l.e2.url ? `<a href="${esc(l.e2.url)}">filing</a>` : ''}</td></tr>`; };
-  // Funded projects: contracts, grants and loans under one heading, each row still saying which kind (Josie 2026-12-04: "Yes, with loans").
+  // Funded projects: contracts, grants and loans under one heading, each row still saying which kind (the founder 2026-12-04: "Yes, with loans").
   const FUNDED = new Set(['federal contracts', 'federal grants', 'grants', 'foundation grants', 'government-backed loans (SBA records)']);
   const moneySorted = [...money.entries()].sort((a, b) => (b[1].in + b[1].out) - (a[1].in + a[1].out));
   const funded = moneySorted.filter(([k]) => FUNDED.has(k));
@@ -1089,7 +1089,7 @@ async function entityReport(c) {
     `A contract buys something, a grant pays for a purpose, a loan is owed back unless it is forgiven; each row says which it is.</td></tr>`] : [];
   const otherHead = funded.length && moneySorted.length > funded.length ? ['<tr class="group"><td colspan="4"><b>Other money on the record</b></td></tr>'] : [];
   const moneyRows = fundedHead.concat(funded.map(x => ['f', x]), otherHead, moneySorted.filter(([k]) => !FUNDED.has(k)).map(x => ['o', x])).map(r => typeof r === 'string' ? r : (([kind, m]) => {
-    // one record per row under a line for its kind (Josie 2026-12-04: "a cleaner format ... A scrunched paragraph could lead to cognitive drift")
+    // one record per row under a line for its kind (the founder 2026-12-04: "a cleaner format ... A scrunched paragraph could lead to cognitive drift")
     const recs = m.top.sort((a, b) => (b[0] == null ? -1 : b[0]) - (a[0] == null ? -1 : a[0])).map(([a, l, d, u]) => `<tr><td>${d === 'out' ? 'to' : d === 'in' ? 'from' : 'by'}</td><td>${esc(l)}</td><td>${a == null ? 'amount not filed' : esc(moneyFmt(a))}</td><td>${u ? `<a href="${esc(u)}">filing</a>` : '—'}</td></tr>`).join('');
     return `<tr class="kind"><td colspan="4"><b>${esc(kind)}</b>${m.value ? ' (value of trades, not money to or from it)' : ''}: ${m.n} record${m.n === 1 ? '' : 's'}, ${m.stated} with an amount${m.in ? '; in ' + esc(moneyFmt(m.in)) : ''}${m.out ? '; out ' + esc(moneyFmt(m.out)) : ''}</td></tr>${recs}`; })(r[1]));
   const moneyTotal = [...money.values()].reduce((a, m) => a + m.in + m.out, 0);
@@ -1098,27 +1098,27 @@ async function entityReport(c) {
     ? `Because filings report this person at each of them, those organizations are linked to one another: ${links.length} pair${links.length === 1 ? '' : 's'}, ${cross.length} crossing between sectors and ${same.length} within a sector.`
     : `Through ${people.size} ${people.size === 1 ? 'person' : 'people'}, it is linked to ${orgsLinked.size} other organization${orgsLinked.size === 1 ? '' : 's'}; ${cross.length} of those links cross between sectors and ${same.length} stay within a sector.`);
   if (money.size) summary.push(`Money on the record: ${[...money.keys()].join(', ')}; ${moneyFmt(moneyTotal)} paid or received where the filings state an amount (section 4.3).`);
-  // Balance measures for this subject, read from the published whole-map results (Josie 2026-11-14: "Why isn't the balance
+  // Balance measures for this subject, read from the published whole-map results (the founder 2026-11-14: "Why isn't the balance
   // results shared? ... I don't want to hold back anymore, if it's a whistleblow, let the whole world know.")
   let balItems = [], balNote = '';
   try {
     if (!balance) balance = await fetch(STATIC ? 'data/balance.json' : '/api/balance').then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
     balItems = balanceFor(c.center, balance);
-    // the entities a single point cuts off, each named (Josie 2026-12-04: "for that single point, the entities should be listed")
+    // the entities a single point cuts off, each named (the founder 2026-12-04: "for that single point, the entities should be listed")
     const mark = `<!--single:${esc(c.center)}-->`;
     if (STATIC && balItems.some(x => x.includes(mark))) {
       const cut = (await fetch(`data/single/${shard(c.center)}.json`).then(r => r.ok ? r.json() : {}).catch(() => ({})))[c.center] || [];
       if (cut.length) balItems = balItems.map(x => x.replace(mark + '.', `:<ul class="sub">${cut.map(m => `<li>${esc(m[1])}</li>`).join('')}</ul>`));
     }
   } catch (e) { balNote = 'The Balance results could not be read just now (' + esc(e.message) + ').'; }
-  // Holders that reported falling under five percent and still list the company later (Josie 2026-12-04: "Yes, show it").
+  // Holders that reported falling under five percent and still list the company later (the founder 2026-12-04: "Yes, show it").
   try {
     if (STATIC && !goodbye) goodbye = await fetch('data/goodbye.json').then(r => r.ok ? r.json() : { rows: [] });
     if (STATIC && !grewBack) grewBack = await fetch('data/grewback.json').then(r => r.ok ? r.json() : { rows: [] }).catch(() => ({ rows: [] }));
     balItems = balItems.concat(grewBackFor(c.center, grewBack || { rows: [] }));
     balItems = balItems.concat(goodbyeFor(c.center, goodbye || { rows: [] }, grewBack || { rows: [] }));
   } catch (e) { /* the list is an addition; the report stands without it */ }
-  // The organization's own filed totals, by its official ID (Josie 2026-12-04: "Yes, add them").
+  // The organization's own filed totals, by its official ID (the founder 2026-12-04: "Yes, add them").
   let ownTotals = [];
   try {
     if (STATIC && !isPerson) ownTotals = (await fetch(`data/totals/${shard(c.center)}.json`).then(r => r.ok ? r.json() : {}))[c.center] || [];
@@ -1127,17 +1127,17 @@ async function entityReport(c) {
     `<table><thead><tr><th>Record</th><th>Period</th><th>Figures as filed</th><th>Source</th></tr></thead><tbody>${ownTotals.map(x =>
       `<tr><td>${esc(x.kind)}</td><td>${esc(x.period || '')}</td><td>${x.figures.map(f => `${esc(f[0])} ${f[1] < 0 ? '−' : ''}${moneyFmt(Math.abs(f[1]))}`).join('; ')}${(x.notes || []).map(n => `<br><span class="meta"><b>Note.</b> The ${esc(n.label)} shown is the annual report’s figure. A later filing (<a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.form)}</a>) tags the same year as ${n.other < 0 ? '−' : ''}${moneyFmt(Math.abs(n.other))}. The two filings do not agree; this page does not say why.</span>`).join('')}</td>` +
       `<td>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.source)}</a>` : esc(x.source)}</td></tr>`).join('')}</tbody></table>` : '';
-  // Filings that came long after their own event date (Josie 2026-12-04: "Yes, show them").
+  // Filings that came long after their own event date (the founder 2026-12-04: "Yes, show them").
   try {
     if (STATIC && !lateNews) lateNews = await fetch('data/latenews.json').then(r => r.ok ? r.json() : { rows: [] });
     balItems = balItems.concat(lateNewsFor(c.center, lateNews || { rows: [] }));
   } catch (e) { /* an addition; the report stands without it */ }
-  // One block, two names: a manager's quarterly list and a 13D/13G under another name with the same share count (Josie 2026-12-04: "Yes, show them").
+  // One block, two names: a manager's quarterly list and a 13D/13G under another name with the same share count (the founder 2026-12-04: "Yes, show them").
   try {
     if (STATIC && !sameBlock) sameBlock = await fetch('data/sameblock.json').then(r => r.ok ? r.json() : { rows: [] });
     balItems = balItems.concat(sameBlockFor(c.center, sameBlock || { rows: [] }));
   } catch (e) { /* an addition; the report stands without it */ }
-  // Filings in which every filer disclaims the reported shares (Josie 2026-12-04: "Yes, show it").
+  // Filings in which every filer disclaims the reported shares (the founder 2026-12-04: "Yes, show it").
   try {
     if (STATIC && !disclaimed) disclaimed = await fetch('data/disclaimed.json').then(r => r.ok ? r.json() : { rows: [] });
     balItems = balItems.concat(disclaimedFor(c.center, disclaimed || { rows: [] }));
@@ -1198,7 +1198,7 @@ const moneyFmt = v => v >= 1e9 ? `$${(v / 1e9).toFixed(2)}B` : v >= 1e6 ? `$${(v
 let goodbye = null;
 let grewBack = null;
 // The two records do not agree: after a final filing under five percent, the later quarterly list is over five percent of the
-// company's own share count, and no later Schedule 13D/13G was found (Josie 2026-12-04: "Yes, show them").
+// company's own share count, and no later Schedule 13D/13G was found (the founder 2026-12-04: "Yes, show them").
 function grewBackFor(id, d) {
   const n = v => Math.round(v).toLocaleString();
   return (d.rows || []).filter(x => x.holder === id || x.company === id).map(x =>
@@ -1266,7 +1266,7 @@ function disclaimedFor(id, d) {
   return out;
 }
 
-// Section 4.4 laid out for reading (Josie 2026-12-04: "a cleaner format ... A scrunched paragraph could lead to cognitive drift"):
+// Section 4.4 laid out for reading (the founder 2026-12-04: "a cleaner format ... A scrunched paragraph could lead to cognitive drift"):
 // one heading per measure with its count, the standard said once, then one numbered record per line.
 function balGroups(items) {
   const groups = new Map(), MARK = ' <i>Standard:</i> ';
@@ -1283,7 +1283,7 @@ function balGroups(items) {
 
 // The Balance flags that name one entity, as report lines (section 4.4 of the entity report). r = the published balance results.
 function balanceFor(id, r) {
-  // Each standard says what it is (Josie 2026-11-17: "Let's label each standard as rule or suggestion in the reports").
+  // Each standard says what it is (the founder 2026-11-17: "Let's label each standard as rule or suggestion in the reports").
   const WHAT = {
     law: '<b>Rule</b>: a law.',
     exchange: '<b>Rule</b>: a stock exchange’s listing rule, not a law.',
@@ -1298,7 +1298,7 @@ function balanceFor(id, r) {
   for (const x of f(r.tenure, 'flags')) if (x.person === id || x.org === id)
     out.push(`<b>Tenure.</b> ${esc(x.label)} has served on the board of ${esc(x.org_label)} for at least ${esc(String(x.years_at_least))} years (${esc(sinceDay(x.first_filing))} to ${esc(x.latest_filing || '')}).${std(r.tenure.standard, 'code')}`);
   for (const x of f(r.overboarding, 'flags')) if (x.person === id || (x.orgs || []).some(o => o.id === id))
-    out.push(`<b>Number of boards.</b> Filings report ${esc(x.label)} ${/^a sitting CEO/i.test(String(x.why || '')) ? 'as' : 'with'} ${esc(String(x.why || x.seats))}${(x.orgs || []).length ? ':<ul class="sub">' + x.orgs.map(o => `<li>${esc(o.label)}</li>`).join('') + '</ul>' : '.'}${std(/sitting CEO/i.test(String(x.why || '')) && r.overboarding.ceo_standard ? r.overboarding.ceo_standard : r.overboarding.standard, 'advice')}`);   // a CEO finding goes beside the CEO standard (Josie 2026-11-14)
+    out.push(`<b>Number of boards.</b> Filings report ${esc(x.label)} ${/^a sitting CEO/i.test(String(x.why || '')) ? 'as' : 'with'} ${esc(String(x.why || x.seats))}${(x.orgs || []).length ? ':<ul class="sub">' + x.orgs.map(o => `<li>${esc(o.label)}</li>`).join('') + '</ul>' : '.'}${std(/sitting CEO/i.test(String(x.why || '')) && r.overboarding.ceo_standard ? r.overboarding.ceo_standard : r.overboarding.standard, 'advice')}`);   // a CEO finding goes beside the CEO standard (the founder 2026-11-14)
   for (const x of f(r.fund_officers, 'flags')) if (x.person === id)
     out.push(`<b>Fund-complex officer.</b> Filings report ${esc(x.label)} at ${esc(String(x.funds))} registered funds (${esc(String(x.as_officer))} as officer, ${esc(String(x.as_director))} as director)${(x.orgs || []).length ? ':<ul class="sub">' + x.orgs.map(o => `<li>${esc(o.label)}</li>`).join('') + '</ul>' : '.'}${std(r.fund_officers.standard, 'none')}`);
   for (const x of f(r.single_points, 'flags')) if (x.id === id)
@@ -1314,7 +1314,7 @@ function balanceFor(id, r) {
 }
 
 // ------------------------------------------------------------ Balance: each published standard beside what the records show
-// Josie 2026-10-23: like the workbench's Balance tab, "no alarm or tags of alarm, just showing the same laws vs entities".
+// the founder 2026-10-23: like the workbench's Balance tab, "no alarm or tags of alarm, just showing the same laws vs entities".
 let balance = null, balanceLoading = false;
 async function loadBalance() {
   const box = document.getElementById('balance-body'); if (!box) return;
@@ -1331,9 +1331,9 @@ const BAL_COUNT = r => [(r.independence || {}).flags, (r.concentration || {}).do
 function balanceSections(full, go) {                       // the nine sections (6-9 added 2026-10-31); full = every row (for print), else the page's caps
   const r = balance;
   const pct = v => v == null ? '—' : `${Math.round(v * 100)}%`;
-  const LIM = 20;                                            // rows shown on the page per measure; Print shows the whole list (Josie 2026-10-31)
+  const LIM = 20;                                            // rows shown on the page per measure; Print shows the whole list (the founder 2026-10-31)
   const cap = (a) => full ? a : a.slice(0, LIM);
-  // What each standard is, said first under each measure (Josie 2026-11-17: label each standard as rule or suggestion).
+  // What each standard is, said first under each measure (the founder 2026-11-17: label each standard as rule or suggestion).
   const BW = {
     law: '<b>Rule:</b> a law.',
     exchange: '<b>Rule:</b> a stock exchange’s listing rule, not a law.',
@@ -1387,13 +1387,13 @@ ${haRows ? `${more(ha.hides)}<table><thead><tr><th>Company</th><th>Orders</th><t
 ${akRows ? `${more(ha.asks)}<table><thead><tr><th>Body</th><th>Year</th><th>Backlog</th><th>Received</th><th>Median days, simple</th><th>Awards on the map</th><th>Lobbying contacts on the map</th></tr></thead><tbody>${akRows}</tbody></table>` : '<p class="std">None on record.</p>'}` }
   ];
 }
-// The nine measures under the three cores, three each (Josie 2026-10-31). Each entry is an index into balanceSections().
+// The nine measures under the three cores, three each (the founder 2026-10-31). Each entry is an index into balanceSections().
 const BAL_CORES = [
   ['Identity', 'who a director is to the company', [0, 3, 4]],
   ['Transparency', 'who can be seen holding what', [1, 2, 6]],
   ['Integrity', 'whether anything checks the power', [5, 7, 8]],
 ];
-// One or two plain sentences under each measure, for anyone (Josie 2026-10-31: "it's not dumb to include everyone, it's accessibility"). By section index.
+// One or two plain sentences under each measure, for anyone (the founder 2026-10-31: "it's not dumb to include everyone, it's accessibility"). By section index.
 const BAL_PLAIN = [
   'A company has a group of adults, the board, whose job is to keep an eye on the boss. We check how many of them are really outsiders, because a watcher who also works for the boss, or owns a big piece, is not really watching.',
   'Imagine all the companies that make the same kind of thing, like medicines. We check whether a few owners hold pieces of most of them, or whether the pieces are spread out among many.',
@@ -1408,7 +1408,7 @@ const BAL_PLAIN = [
 const BAL_ORDER = BAL_CORES.flatMap(c => c[2]);                 // section index -> its place on the page
 const balNumber = i => BAL_ORDER.indexOf(i) + 1;
 // The first paragraph of a measure is the standard in the law's words. It folds into a dropdown the reader opens
-// (Josie 2026-11-03: "What's written, where"), open on the print page.
+// (the founder 2026-11-03: "What's written, where"), open on the print page.
 function foldStandard(html, open) {
   const m = html.match(/^<p class="std">([\s\S]*?)<\/p>/);
   if (!m) return html;
@@ -1437,7 +1437,7 @@ ${s.html}`; }).join('\n')}</section>`).join('\n')}
 let singleNames = null;                                    // the entities each single point cuts off, read when that section is printed whole
 async function printBalanceSection(i) {
   if (i === 2 && STATIC && !singleNames) singleNames = await fetch('data/single_all.json').then(r => r.ok ? r.json() : {}).catch(() => ({}));                          // one section, whole, in the report page: print or save as PDF
-  // Every name in the print is a link to that entity on the public map (Josie 2026-11-04: "the links need to be attached"); the print CSS writes the address after it.
+  // Every name in the print is a link to that entity on the public map (the founder 2026-11-04: "the links need to be attached"); the print CSS writes the address after it.
   const base = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? 'https://prioritynexusllc.org/PRIGH-Sky/' : (location.origin + location.pathname).replace(/index\.html$/, '');
   const link = (id, text) => id ? `<a href="${esc(base + '#' + encodeURIComponent(id))}" target="_blank" rel="noopener">${esc(text)}</a>` : esc(text);
   const r = balance, s = balanceSections(true, link)[i], counts = BAL_COUNT(r);
@@ -1457,9 +1457,9 @@ ${foldStandard(s.html, true)}
 
 
 // ------------------------------------------------------------ Rulebook: the laws that bind the institutions on the map, held against nine gates
-// Josie 2026-10-23: "our weigh in on the rulebook": presence or absence of each gate, with the sentence from the law that shows it; never a grade.
+// the founder 2026-10-23: "our weigh in on the rulebook": presence or absence of each gate, with the sentence from the law that shows it; never a grade.
 let rulebook = null, rulebookLoading = false, ruleOpen = null, ruleFilter = '';
-const CORES = [                                               // Josie 2026-10-23: "Does it: Protect Identity | Provide Transparency | Hold Integrity", the nine gates under them
+const CORES = [                                               // the founder 2026-10-23: "Does it: Protect Identity | Provide Transparency | Hold Integrity", the nine gates under them
   ['Protect identity', ['notice', 'standing', 'symmetry']],
   ['Provide transparency', ['access', 'self-report', 'who-wrote']],
   ['Hold integrity', ['hearing', 'appeal', 'waiver']],

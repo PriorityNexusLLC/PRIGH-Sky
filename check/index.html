@@ -404,7 +404,7 @@ const WHERE = [
   ["edgar", "spend", "irs"],
   ["pacer", "ftc", "ig"]
 ];
-// Which of Priority Nexus's own law gates speak to each of the nine (approved by Josie 2026-10-26).
+// Which of Priority Nexus's own law gates speak to each of the nine (approved by the founder 2026-10-26).
 const SITE = [["hearing", "appeal"], ["notice"], [], ["who-wrote"], [], ["access", "self-report"], ["symmetry"], [], ["standing", "waiver"]];
 const FRICTION_KIND = { file: "filing", prove: "proving", wait: "waiting", pay: "paying", clock: "a deadline" };
 let RULEBOOK = null;
@@ -459,9 +459,9 @@ function loadLawText(id) {
 }
 
 const LABEL = { yes: "Yes", no: "No", unk: "Can't tell" };
-// What each answer means for that gate, said plainly on the result card (Josie 2026-10-28: a red X beside "Coercion"
+// What each answer means for that gate, said plainly on the result card (the founder 2026-10-28: a red X beside "Coercion"
 // read as "no coercion"; it meant "no, not agreed freely"). Green is always the answer that leaves people in charge.
-const SAY = {                                                   // Josie's words, 2026-10-28
+const SAY = {                                                   // the founder's words, 2026-10-28
   "Autonomy":      { yes: "No loss",      no: "Loss" },
   "Coercion":      { yes: "Agree freely", no: "Pressure or penalty" },
   "Boundary":      { yes: "Private",      no: "Public" },
@@ -474,7 +474,7 @@ const SAY = {                                                   // Josie's words
 };
 const meaning = (g, a) => a === "yes" || a === "no" ? (SAY[g.name] || {})[a] || LABEL[a] : a === "unk" ? "Can't tell" : "Not answered";
 const $ = id => document.getElementById(id);
-// The public copy (body[data-public]) shows Priority Nexus answers read-only (Josie 2026-10-28: "we can't have people messing
+// The public copy (body[data-public]) shows Priority Nexus answers read-only (the founder 2026-10-28: "we can't have people messing
 // with stuff on my accountability check"); the editable version stays with her own page. A rule a visitor pastes is their
 // own check, kept in their browser, and stays editable.
 const PUBLIC = !!document.querySelector('meta[name="pn-public"]');
@@ -586,7 +586,7 @@ function fillTitles() {
   const letter = k => k.split("_")[1] === "0" ? "0-9" : k.split("_")[1];
   // the sets, in the order the page has always listed them; each with its own titles
   GROUPS = [];
-  // the menu shows the main words; what was in brackets goes under the menus once a set is chosen (Josie 2026-11-03)
+  // the menu shows the main words; what was in brackets goes under the menus once a set is chosen (the founder 2026-11-03)
   const add = (key, label, keys, html) => { if (!keys.length) return; const m = label.match(/^(.*?)\s*\((.*)\)$/);
     GROUPS.push({ key, label: m ? m[1] : label, desc: m ? m[2] : "", count: keys.reduce((t, k) => t + n[k], 0), html }); };
   add("rulebook", "Priority Nexus", n.rulebook ? ["rulebook"] : [], n.rulebook ? opt("rulebook", "The Rulebook") : "");
@@ -598,7 +598,7 @@ function fillTitles() {
   add("foia", "Records requests (Annual FOIA Reports, as the agencies filed them)", foia, foia.map(k => opt(k, `Agencies and offices ${letter(k)}`)).join(""));
   add("faith", "Rules of a faith (each body's own rulebook, from its own site)", faith, faith.map(k => opt(k, (INDEX.groups || {})[k] || k)).join("")
     + (INDEX.faith_left_out || []).map(([b]) => `<option disabled>— ${b}: none read yet (see Method)</option>`).join(""));
-  // Rules for children, the elderly, the disabled (Josie 2026-11-04): every unit whose heading names the group, across all sets, sorted by type
+  // Rules for children, the elderly, the disabled (the founder 2026-11-04): every unit whose heading names the group, across all sets, sorted by type
   const pe = INDEX.people || { groups: {}, rows: {} };
   Object.entries(pe.groups).forEach(([gk, g]) => {
     const ids = Object.keys(pe.rows).filter(id => pe.rows[id][gk]), cnt = {};
@@ -612,7 +612,7 @@ function fillTitles() {
   $("lawSet").value = SET;
   fillTitleMenu();
 }
-// The title menu holds only the chosen set's titles; with no set chosen it waits (Josie 2026-11-03: expand on the options you click).
+// The title menu holds only the chosen set's titles; with no set chosen it waits (the founder 2026-11-03: expand on the options you click).
 function fillTitleMenu() {
   const g = GROUPS.find(g => g.key === SET);
   const sel = $("lawTitle");
@@ -741,7 +741,7 @@ function fillReading(host, i, quoteBox, card) {
   }));
 }
 // Priority Nexus's own answer for a gate, from what the program found (draft rule, 2026-10-26).
-// Form 990 Part VI: the organization's own yes/no answers, read gate by gate (Josie 2026-10-28, the Policy kind).
+// Form 990 Part VI: the organization's own yes/no answers, read gate by gate (the founder 2026-10-28, the Policy kind).
 const P990_Q = { "5": "significant diversion of assets", "6": "members or stockholders", "7a": "members can elect board members", "8a": "minutes of board meetings",
   "11a": "the 990 given to the whole board before filing", "12a": "written conflict of interest policy", "12b": "annual disclosure of interests", "12c": "the policy monitored and enforced",
   "13": "written whistleblower policy", "14": "written document retention policy", "15a": "top official's pay set by independent persons with comparability data", "15b": "other officers' pay set the same way" };
@@ -776,7 +776,7 @@ function answer990(law, i) {
   }
   return na("");
 }
-// SEC confidential treatment: the order is public, the withheld words are not (Josie 2026-10-29, the Withheld kind).
+// SEC confidential treatment: the order is public, the withheld words are not (the founder 2026-10-29, the Withheld kind).
 function answerCT(law, i) {
   const O = law.ct.orders, n = O.length, o = O[0], today = new Date().toISOString().slice(0, 10);
   const pick = (a, quote, note) => ({ a, quote: quote || "", note, auto: true });
@@ -800,7 +800,7 @@ function answerCT(law, i) {
   }
   return na("");
 }
-// Annual FOIA Reports: the agency's own counts of what people asked for and what they got (Josie 2026-10-29, the Records requests kind).
+// Annual FOIA Reports: the agency's own counts of what people asked for and what they got (the founder 2026-10-29, the Records requests kind).
 function answerFOIA(law, i) {
   const y = law.foia.years[0], fy = y.fy, n = v => (v || 0).toLocaleString();
   const pick = (a, quote, note) => ({ a, quote: quote || "", note, auto: true });
@@ -850,15 +850,15 @@ function siteAnswer(law, i) {
     if (ar.arbitration && !ar.opt_out) return pick("no", ar.quote || "", (i === 0 ? "Disputes go to arbitration, not a court." : "The issuer answers in arbitration it chose, not in court.") + (ar.class_waiver ? " A class action is waived." : ""));
     if (ar.arbitration && ar.opt_out) return pick("unk", ar.quote_opt_out || ar.quote || "", "Arbitration is written in, with a written way to reject it within a time limit.");
   }
-  // Doors count only when a person can use them (Josie 2026-10-26). Without the full text we can't tell who a door serves.
+  // Doors count only when a person can use them (the founder 2026-10-26). Without the full text we can't tell who a door serves.
   if (!law.answers3 && [0, 1, 5, 8].includes(i))
     return pick("unk", "", "We don't hold this law's full text, so we can't tell whether its doors are for people or only for companies and government.");
-  // Reading the whole (Josie 2026-10-26, option 2): a door counts when it is written in this law or in a law it points to
+  // Reading the whole (the founder 2026-10-26, option 2): a door counts when it is written in this law or in a law it points to
   // (one step out), each with its source named. law.whole comes from law_gates_all.py; without it, this law's own text only.
   if (law.whole && [0, 1, 5, 8].includes(i)) {
     const W = law.whole;
     const where = w => w.from === "self" ? "written in this law" : `in ${w.from}${w.general ? " (the Administrative Procedure Act, a general law)" : ", a law this one points to"}`;
-    // Josie 2026-10-26: can people do it themselves, or only through someone else? Name who decides for them.
+    // the founder 2026-10-26: can people do it themselves, or only through someone else? Name who decides for them.
     // A door borrowed from another law may only cover the people that law covers, so it is "maybe", never a plain yes.
     const own = w => w.found && (w.from === "self" || w.general);
     const say = (label, w) => w.found === null ? `${label}: this law bars court review of some decisions.`
@@ -879,7 +879,7 @@ function siteAnswer(law, i) {
     if (i === 5) return two("access", "Seeing the record", "self-report", "The law reporting on itself");
     return one("standing", "A person enforcing it in court themselves");
   }
-  // Rules of a faith (Josie 2026-11-03: "show both"): the door as written, whoever acts, beside the door a person can use.
+  // Rules of a faith (the founder 2026-11-03: "show both"): the door as written, whoever acts, beside the door a person can use.
   if (law.binds === "faith" && law.gates.written && [0, 1, 5, 8].includes(i)) {
     const W = law.gates.written;
     const line = (k, label) => { const w = W[k] || {}, p = g(k);
@@ -889,7 +889,7 @@ function siteAnswer(law, i) {
     let v = pf === keys.length ? "yes" : wf ? "unk" : "no";
     let q = keys.map(([k]) => g(k).quote).find(Boolean) || keys.map(([k]) => (W[k] || {}).quote).find(Boolean) || "";
     let note = keys.map(([k, l]) => line(k, l)).join(" ") + " Two readings: as written, and whether the member is the one who may act.";
-    // A way out (Josie 2026-11-03: "how many protect the spirit to allow it choice"): the tenth line, on the Autonomy gate.
+    // A way out (the founder 2026-11-03: "how many protect the spirit to allow it choice"): the tenth line, on the Autonomy gate.
     if (i === 0 && law.gates["way-out"]) {
       const w = law.gates["way-out"], rv = w.reviewed;
       note += ` A way out, can a member leave without penalty? In this part: ${w.found ? `${w.count} sentence${w.count === 1 ? "" : "s"} on leaving${w.penalty_count ? `, ${w.penalty_count} beside a penalty word` : ""}${w.free_count ? `, ${w.free_count} beside a free-choice word` : ""}` : "nothing on a member leaving"}.`;
@@ -905,7 +905,7 @@ function siteAnswer(law, i) {
   switch (i) {
     case 0: {
       // A federal law with no court review written in still falls under the APA's general review (5 U.S.C. 702),
-      // unless the law itself bars review somewhere; then it's Can't tell. (Josie 2026-10-26: "go ahead with those changes")
+      // unless the law itself bars review somewhere; then it's Can't tell. (the founder 2026-10-26: "go ahead with those changes")
       const apa = law.apa;
       if (apa && apa.federal !== false && !g("appeal").found) {
         const h = g("hearing").found;
@@ -924,7 +924,7 @@ function siteAnswer(law, i) {
                      : pick("unk", "", "No lobbying filing on our map names this law. That does not mean nobody lobbied."); }
     case 5: return both("access", "self-report", "People can see the record, and the law must report on itself.", "No record access and no self-report written in the part we read.");
     case 6: { const s = g("symmetry"), a = s.individuals || 0, b = s.entities || 0, f = law.friction;
-      // Friction read for the people (Josie 2026-11-12: "Yes, Friction first"): who must file, prove, wait or pay.
+      // Friction read for the people (the founder 2026-11-12: "Yes, Friction first"): who must file, prove, wait or pay.
       // Draft rule (data/private/gate_thresholds.json, "friction"): No when the load, or the penalties, fall mostly on people.
       if (f) {
         const p = f.people || 0, inst = (f.business || 0) + (f.government || 0);
@@ -943,7 +943,7 @@ function siteAnswer(law, i) {
     case 8: return g("standing").found ? pick("yes", g("standing").quote, "A person can enforce it in court themselves.")
                                        : pick("no", "", "No way found for a person to enforce it themselves; only the agency can.");
     case 2: case 4: case 7: {
-      // Boundary, Plain words, Fair exchange: rules approved by Josie 2026-10-26 (gates_extra.py)
+      // Boundary, Plain words, Fair exchange: rules approved by the founder 2026-10-26 (gates_extra.py)
       const a3 = law.answers3, e = law.extra;
       if (!a3) return pick("unk", "", "We don't hold this law's full text, so our program could not read this gate. It needs a person to read it.");
       if (i === 2) { const b = e.boundary;
@@ -962,7 +962,7 @@ function allRows() {
   const rb = RULEBOOK ? RULEBOOK.laws.map(l => [l.id, l.name, null, "rulebook", l.citation || ""]) : [];
   return rb.concat(INDEX ? INDEX.laws : []);
 }
-// A chip is a kind (who a text binds) or one of the "Rules for …" groups (Josie 2026-11-04: badges under the search bar;
+// A chip is a kind (who a text binds) or one of the "Rules for …" groups (the founder 2026-11-04: badges under the search bar;
 // "Rules on several" and "Not clear who" dropped from the row, the rows themselves stay under Everything).
 const peopleRows = () => ((INDEX && INDEX.people) || {}).rows || {};
 function chipMatch(r, k) { return k === "all" || (k.startsWith("for:") ? !!(peopleRows()[r[0]] || {})[k.slice(4)] : r[3] === k); }
@@ -972,7 +972,7 @@ function fillChips() {
   const keys = ["all", "rulebook", "terms", "policy", "withheld", "requests", "faith", "people", "business", "government", ...Object.keys(groups).map(g => "for:" + g)];
   const name = { all: "Everything", rulebook: "The Rulebook", ...BINDS };
   Object.entries(groups).forEach(([g, v]) => { name["for:" + g] = v.label; });
-  // Josie 2026-11-12: "to save room on these badges, we could just keep their key detail? Like Government, Religion, Children".
+  // the founder 2026-11-12: "to save room on these badges, we could just keep their key detail? Like Government, Religion, Children".
   // The badge shows the key word; the full name stays as the hover text and in the set menu.
   const SHORT = { rulebook: "Rulebook", people: "People", business: "Companies", government: "Government", faith: "Religion", terms: "Card agreements",
     policy: "Nonprofits", withheld: "Withheld", requests: "Records requests" };
@@ -1061,7 +1061,7 @@ function renderResult() {
   let s = `${c.yes} yes, ${c.no} no, ${c.unk} can't tell, ${c[""]} not answered.`;
   if (noQuote) s += ` ${noQuote} answer${noQuote > 1 ? "s have" : " has"} no quote yet.`;
   $("summary").textContent = s;
-  // The tenth line for a faith body (Josie 2026-11-03): a way out, can a member leave without penalty?
+  // The tenth line for a faith body (the founder 2026-11-03): a way out, can a member leave without penalty?
   const lawNow = currentLaw(), wo = lawNow && lawNow.binds === "faith" ? lawNow.gates["way-out"] : null, wEl = $("wayout");
   if (wEl) {
     if (wo) { const rv = wo.reviewed;
@@ -1071,11 +1071,11 @@ function renderResult() {
         + `<span class="w">${rv && rv.note ? esc(rv.note) + ". " : ""}In this part: ${wo.found ? `${wo.count} sentence${wo.count === 1 ? "" : "s"} on leaving` : "nothing on a member leaving"}. The body's verdict was read by eye from its own text.</span>`;
     } else wEl.hidden = true;
   }
-  // Rules for children, the elderly, the disabled (Josie 2026-11-04): who the text lets speak for the person, from the door words the program found
+  // Rules for children, the elderly, the disabled (the founder 2026-11-04): who the text lets speak for the person, from the door words the program found
   const pEl = $("people"), pp = (lawNow && lawNow.people) || {}, pG = ((INDEX && INDEX.people) || {}).groups || {};
   const WHO = { child: "the child", elder: "the person", disabled: "the person", immigrant: "the person" };
   if (pEl) pEl.innerHTML = Object.entries(pp).map(([gk, c]) => { const g = pG[gk] || { label: gk, types: {}, speaks: {} };
-    // Rules for LGBTQ+ (Josie 2026-11-12): gathered from the text itself, so the line shows the sentence that names the group
+    // Rules for LGBTQ+ (the founder 2026-11-12): gathered from the text itself, so the line shows the sentence that names the group
     if (g.by_text || c.names) return `<p class="wayout"><b>${esc(g.label)}: what this text says.</b> ${c.names ? `This text names the group in ${c.n || 1} sentence${(c.n || 1) === 1 ? "" : "s"}. One of them:<q>${esc(c.names)}</q>` : "The heading names the group."}`
       + `<span class="w">Type: ${esc(c.types.map(t => g.types[t] || t).join("; "))}. A rule is in this set because it names the group, whichever way it cuts: one that protects and one that restricts are both here.</span>`
       + ` Who the door words let act: <span class="v">${esc(g.speaks[c.speaks] || c.speaks)}</span>${c.where ? ` <span class="w">(under ${esc(c.where.toLowerCase())})</span>` : ""}${c.quote ? `<q>${esc(c.quote)}</q>` : ""}`
