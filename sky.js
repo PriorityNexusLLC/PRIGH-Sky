@@ -36,7 +36,7 @@ async function loadShard(kind, id) {
   return _shards.get(k);
 }
 // the constellation, built here from edge and node shards: the same rule as the server (direct connections, and through a person their organizations; capped to 400)
-async function staticConstellation(nid, hops) {
+async function staticConstellation(nid, hops, all = false) {
   // Shards are fetched together, not one after another, and the edges among the neighbours come only from shards already
   // in hand (the center's and each person's): on a phone one tap costs a few hundred kilobytes, not the whole map.
   const edgesOf = async id => (await loadShard('edges', id))[id] || [];
@@ -57,7 +57,7 @@ async function staticConstellation(nid, hops) {
   }
   const nodes = await nodesOf([...keep]);
   let ids = [...keep].filter(x => nodes[x]);
-  if (ids.length > 400) ids = [nid, ...ids.filter(x => x !== nid).sort((a, b) => nodes[b].deg - nodes[a].deg).slice(0, 399)];
+  if (!all && ids.length > 400) ids = [nid, ...ids.filter(x => x !== nid).sort((a, b) => nodes[b].deg - nodes[a].deg).slice(0, 399)];
   const set = new Set(ids), seen = new Set(), edges = [];
   for (const x of ids) for (const e of await edgesLoaded(x)) if (set.has(e.s) && set.has(e.t) && !seen.has(e.id)) { seen.add(e.id); edges.push(e); }
   return { center: nid, nodes: ids.map(x => ({ ...nodes[x], id: x })), edges };
@@ -1029,6 +1029,8 @@ const ROLE_TYPES = new Set(['DIRECTOR_OF', 'OFFICER_OF', 'POSITION_AT', 'OFFICIA
 const TO_SOURCE = new Set(['LOBBIES_FOR', 'FEDERAL_CONTRACTOR_FOR', 'FEDERAL_GRANT_FROM', 'GRANT_FROM', 'LOAN_FROM', 'FEDERAL_GRANT_RECIPIENT_OF']);   // the money runs toward the edge's source (the firm, the contractor, the grantee)
 const NOT_MONEY_TO = new Set(['TRADED_SECURITIES_OF', 'HOLDS_INTEREST_IN', 'INCOME_FROM']);                                                     // the value of trades: neither paid nor received by the company
 async function entityReport(c) {
+  // The picture keeps to the 400 best-connected names; the report reads every connection (full lists, Josie 2026-12-04).
+  if (STATIC && c.nodes.length >= 400) { const full = await staticConstellation(c.center, 1, true).catch(() => null); if (full) { full.byId = new Map(full.nodes.map(n => [n.id, n])); c = full; } }
   const me = c.byId.get(c.center), isPerson = me.person;
   const other = e => c.byId.get(e.s === c.center ? e.t : e.s);
   const direct = c.edges.filter(e => e.s === c.center || e.t === c.center).sort((a, b) => (b.active - a.active) || (b.date || '').localeCompare(a.date || ''));
@@ -1162,7 +1164,7 @@ ${direct.length ? `<table><thead><tr><th>What the filings report</th><th>Status<
 <h3>4.2 Organizations linked through a shared person (${links.length})</h3>
 ${links.length ? `<table><thead><tr><th>Pair</th><th>Through</th><th>Sectors</th><th>Filings</th></tr></thead><tbody>${links.map(linkRow).join('')}</tbody></table>` : '<p>None on record.</p>'}
 <h3>4.3 Money on the record</h3>
-${money.size ? `<p>Amounts are the figures the filings state, summed; a record without a stated amount is counted but adds nothing to the sum. "In" is money this entity received; "out" is money it paid or gave.</p> Every record is listed under its kind, largest first.</p><table><thead><tr><th>To or from</th><th>Who</th><th>Amount</th><th>Filing</th></tr></thead><tbody>${moneyRows.join('')}</tbody></table>` : '<p>No money records between this entity and another on file: no contributions, contracts, grants, loans, lobbying income or reported trades in the filings read.</p>'}
+${money.size ? `<p>Amounts are the figures the filings state, summed; a record without a stated amount is counted but adds nothing to the sum. "In" is money this entity received; "out" is money it paid or gave. Every record is listed under its kind, largest first.</p><table><thead><tr><th>To or from</th><th>Who</th><th>Amount</th><th>Filing</th></tr></thead><tbody>${moneyRows.join('')}</tbody></table>` : '<p>No money records between this entity and another on file: no contributions, contracts, grants, loans, lobbying income or reported trades in the filings read.</p>'}
 ${totalsHtml}<h3>4.4 Balance measures</h3>${balItems.length ? `<p>What the Balance measures show for this subject, each beside its published standard. Each standard says what it is: a rule (a law, or a stock exchange’s listing rule), a suggestion (advice or a code), a permission, or no rule at all. A flag is a signal for review, not a finding of wrongdoing.</p>${balGroups(balItems)}` : `<p>${balNote || 'None of the flags on the published Balance lists name this subject.'}</p>`}
 <p class="meta">Measured on the whole map${balance && balance.generated ? ', generated ' + esc(balance.generated) : ''}. Every list is read whole. Concentration and common owners of rivals are measured by sector, not by entity: see the Balance tab. Why each standard is marked as a rule or a suggestion: <a href="https://prioritynexusllc.org/accountability-check/#rules-or-suggestions">Rules or suggestions?</a></p>
 <h2>5. Limits</h2><ul>
@@ -1301,7 +1303,7 @@ function balanceFor(id, r) {
   for (const x of f(r.single_points, 'flags')) if (x.id === id)
     out.push(`<b>Single point.</b> ${esc(String(x.cut_off))} entities on the map connect to the rest only through ${esc(x.label)}<!--single:${esc(x.id)}-->. <i>Standard:</i> None. This describes the shape of the mapped network, not conduct. <b>No rule</b>: no law or code sets a limit here.`);
   for (const x of f(r.shared_boards, 'flags')) if (x.a === id || x.b === id)
-    out.push(`<b>Shared boards.</b> ${esc(x.a_label)} and ${esc(x.b_label)} share ${esc(String(Array.isArray(x.shared) ? x.shared.length : x.shared))} directors${x.same_group ? ' and are in the same industry group' : ''}.${std(r.shared_boards.standard, 'law')}`);
+    out.push(`<b>Shared boards.</b> ${esc(x.a_label)} and ${esc(x.b_label)} share ${esc(String(Array.isArray(x.shared) ? x.shared.length : x.shared))} directors${x.same_group ? ' and are in the same industry group' : '. They are not in the same industry group on the map; the law cited covers competitors only'}.${std(r.shared_boards.standard, 'law')}`);
   const ha = r.hides_asks || {};
   for (const x of (ha.hides || [])) if (x.id === id)
     out.push(`<b>Withheld contract terms.</b> ${esc(String(x.orders))} SEC orders let ${esc(x.label)} withhold parts of contracts it filed${x.newest ? ' (newest ' + esc(x.newest) + ')' : ''}.${std(ha.ct_standard, 'permission')}`);
@@ -1346,7 +1348,7 @@ function balanceSections(full, go) {                       // the nine sections 
   const conRows = (con.domains || []).map(d => !d.ownership_blocks
     ? `<tr><td><b>${esc(SHORT[d.domain.slice(-1)] || d.domain)}</b></td><td>${d.organizations}</td><td colspan="8">no ownership stake on record${d.organizations ? ` (${d.organizations} organization${d.organizations > 1 ? 's' : ''} with board seats only)` : ' (government bodies and courts)'}</td></tr>`
     : `<tr><td><b>${esc(SHORT[d.domain.slice(-1)] || d.domain)}</b></td><td>${d.organizations}</td><td>${d.ownership_blocks_family ?? d.ownership_blocks}${d.blocks_above_5 != null ? ` (${d.blocks_above_5} above 5%)` : ''}</td><td>${d.hhi_family ?? d.hhi ?? '—'}</td><td>${d.hhi_13g_family ?? '—'}${d.blocks_13g_family != null ? ` <span class="mono" style="opacity:.7">(${d.blocks_13g_family} blocks)</span>` : ''}</td><td>${d.hhi ?? '—'}</td><td>${pct(d.top4_family_reach_share ?? d.top4_reach_share)}</td><td>${pct(d.top4_reach_share)}</td><td title="${esc((d.top4_13g_family_reach || []).map(h => h.label + ' ' + h.organizations).join(' · '))}">${d.top4_13g_family_reach_share != null ? pct(d.top4_13g_family_reach_share) : '—'}${d.organizations_13g != null ? ` <span class="mono" style="opacity:.7">(of ${d.organizations_13g})</span>` : ''}</td><td>${(d.top_holders_family || d.top_holders || []).slice(0, 3).map(h => `${go(h.id, h.label)} (${h.blocks})${(h.members || []).length ? ` <span class="mono" title="${esc(h.members.join(', '))}">+${h.members.length} unit${h.members.length > 1 ? 's' : ''}</span>` : ''}`).join(', ')}</td></tr>`).join('');
-  const spRows = cap(sp.flags || []).map(f => `<tr><td>${go(f.id, f.label)}</td><td>${(f.cut_off || 0).toLocaleString()}</td></tr>`).join('');
+  const spRows = cap(sp.flags || []).map(f => `<tr><td>${go(f.id, f.label)}</td><td>${(f.cut_off || 0).toLocaleString()}${full && singleNames && singleNames[f.id] ? '<ul class="sub">' + singleNames[f.id].map(m => `<li>${esc(m)}</li>`).join('') + '</ul>' : ''}</td></tr>`).join('');
   const tenRows = cap(ten.flags || []).map(f => `<tr><td>${go(f.person, f.label)}</td><td>${go(f.org, f.org_label)}</td><td>${f.years_at_least}</td><td>${esc(f.first_filing || '')} → ${esc(f.latest_filing || '')}</td></tr>`).join('');
   const obRows = cap(ob.flags || []).map(f => `<tr><td>${go(f.person, f.label)}</td><td>${esc(f.why || '')}</td></tr>`).join('');
   const fo = r.fund_officers || {}, co = r.common_owners || {}, sb = r.shared_boards || {}, ha = r.hides_asks || {};
@@ -1429,7 +1431,9 @@ ${s.html}`; }).join('\n')}</section>`).join('\n')}
   box.querySelectorAll('[data-go]').forEach(el => el.addEventListener('click', () => { showPage(null); openConstellation(el.dataset.go); }));
   box.querySelectorAll('[data-print]').forEach(el => el.addEventListener('click', () => printBalanceSection(+el.dataset.print)));
 }
-function printBalanceSection(i) {                          // one section, whole, in the report page: print or save as PDF
+let singleNames = null;                                    // the entities each single point cuts off, read when that section is printed whole
+async function printBalanceSection(i) {
+  if (i === 2 && STATIC && !singleNames) singleNames = await fetch('data/single_all.json').then(r => r.ok ? r.json() : {}).catch(() => ({}));                          // one section, whole, in the report page: print or save as PDF
   // Every name in the print is a link to that entity on the public map (Josie 2026-11-04: "the links need to be attached"); the print CSS writes the address after it.
   const base = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? 'https://prioritynexusllc.org/PRIGH-Sky/' : (location.origin + location.pathname).replace(/index\.html$/, '');
   const link = (id, text) => id ? `<a href="${esc(base + '#' + encodeURIComponent(id))}" target="_blank" rel="noopener">${esc(text)}</a>` : esc(text);
