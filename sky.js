@@ -1075,8 +1075,9 @@ async function entityReport(c) {
   const ids = Object.entries(me.identity || {}).map(([k, v]) => `${esc(k)} ${esc(v)}`).join(', ') || 'no identifier';
   const today = new Date().toISOString().slice(0, 10);
   const roleWord = e => (e.role || e.type.replace(/_/g, ' ').toLowerCase());
+  const typeWord = e => e.type.replace(/_/g, ' ').toLowerCase();
   const row = e => { const o = other(e) || {}; const holder = e.s === c.center ? me : o, org = e.s === c.center ? o : me;
-    return `<tr class="${e.active ? '' : 'ended'}"><td>Filings report <b>${esc(holder.label || '')}</b> as ${esc(roleWord(e))} of <b>${esc(org.label || '')}</b></td><td>${e.active ? 'current' : 'ended'}</td><td>${esc(e.date || '')}</td><td>${esc(e.source || '')}</td><td class="p-${esc(e.proof).replace(/ /g, '-')}">${esc(e.proof)}</td><td>${e.url ? `<a href="${esc(e.url)}">filing</a>` : 'no link on file'}</td></tr>`; };
+    return `<tr class="${e.active ? '' : 'ended'}"><td>Filings report <b>${esc(holder.label || '')}</b>: ${esc(typeWord(e))} <b>${esc(org.label || '')}</b>${e.role && !e.role.toLowerCase().startsWith(typeWord(e)) ? '. ' + esc(e.role) : ''}</td><td>${e.active ? 'current' : 'ended'}</td><td>${esc(e.date || '')}</td><td>${esc(e.source || '')}</td><td class="p-${esc(e.proof).replace(/ /g, '-')}">${esc(e.proof)}</td><td>${e.url ? `<a href="${esc(e.url)}">filing</a>` : 'no link on file'}</td></tr>`; };
   const linkRow = l => { const A = c.byId.get(l.a) || {}, B = c.byId.get(l.b) || {}, P = c.byId.get(l.p) || {};
     return `<tr><td><b>${esc(A.label)}</b> and <b>${esc(B.label)}</b></td><td>${esc(P.label)}: ${esc(roleWord(l.e1))} at the first, ${esc(roleWord(l.e2))} at the second</td><td>${crosses(l) ? 'crosses sectors (' + esc([...doms(l.a)].join('')) + ' / ' + esc([...doms(l.b)].join('')) + ')' : 'within a sector'}</td><td>${l.e1.url ? `<a href="${esc(l.e1.url)}">filing</a>` : ''} ${l.e2.url ? `<a href="${esc(l.e2.url)}">filing</a>` : ''}</td></tr>`; };
   // Funded projects: contracts, grants and loans under one heading, each row still saying which kind (Josie 2026-12-04: "Yes, with loans").
@@ -1142,7 +1143,7 @@ async function entityReport(c) {
     balItems = balItems.concat(disclaimedFor(c.center, disclaimed || { rows: [] }));
   } catch (e) { /* an addition; the report stands without it */ }
   if (balItems.length) summary.push(`The Balance measures flag ${balItems.length} item${balItems.length === 1 ? '' : 's'} for this subject, each beside a published standard (section 4.4).`);
-  summary.push(`${counts.confirmed} of the direct connections are confirmed by a second source; ${counts['not checked yet']} are not checked yet${counts.alert ? `; ${counts.alert} cite a source that has changed` : ''}.`);
+  summary.push(`${counts.confirmed} of the ${direct.length} direct connections are confirmed by a second source; ${counts['one source']} ${counts['one source'] === 1 ? 'has' : 'have'} one source; ${counts['not checked yet']} ${counts['not checked yet'] === 1 ? 'is' : 'are'} not checked yet${counts.alert ? `; ${counts.alert} cite a source that has changed` : ''}.`);
   const body = `<h1>${esc(me.label)}: connections on the public record</h1>
 <p class="meta">Built ${today} in a visitor's browser from the public map of Priority Nexus LLC (prioritynexusllc.org/PRIGH-Sky) · read-only</p>
 <p class="meta"><b>Not reviewed or approved by a person. Priority Nexus publishes it exactly as the program built it.</b></p>
