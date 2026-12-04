@@ -1145,7 +1145,7 @@ async function entityReport(c) {
   summary.push(`${counts.confirmed} of the direct connections are confirmed by a second source; ${counts['not checked yet']} are not checked yet${counts.alert ? `; ${counts.alert} cite a source that has changed` : ''}.`);
   const body = `<h1>${esc(me.label)}: connections on the public record</h1>
 <p class="meta">Built ${today} in a visitor's browser from the public map of Priority Nexus LLC (prioritynexusllc.org/PRIGH-Sky) · read-only</p>
-<p class="meta"><b>Not reviewed or approved by a person. This is not a report published by Priority Nexus.</b></p>
+<p class="meta"><b>Not reviewed or approved by a person. Priority Nexus publishes it exactly as the program built it.</b></p>
 <p><b>Signals for review, not findings of wrongdoing.</b> Everything below is what public filings report. Each item links to its filing so any reader can check it.</p>
 <h2>1. Summary</h2><p>${summary.join(' ')}</p>
 <h2>2. Scope</h2><ul>
