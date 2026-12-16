@@ -1011,6 +1011,7 @@ function showLawInfo() {
   const law = currentLaw(), info = $("lawInfo");
   info.hidden = !law;
   if (law) info.innerHTML = `<span class="now">Checking: ${esc(law.name)}${law.citation ? " · " + esc(law.citation) : ""}</span>Read from: ${esc(law.scope || law.kind || "the cited page")}. <a href="${esc(law.url)}" target="_blank" rel="noopener">Open the law at its source</a>.` +
+    (law.updated || []).map(u => `<div class="updated"><b>Updated: ${esc(u.date)}.</b> ${esc(u.what)} ` + [["Old", u.old], ["New", u.new]].filter(x => x[1] && x[1].length).map(x => x[0] + ": " + x[1].map(l => `<a href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join(", ")).join(" · ") + `</div>`).join("") +
     (law.refs && law.refs.length ? `<details><summary>Laws this one points to (${law.refs.length})</summary>${law.refs.map(r => `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.id)}</a> (${r.n})`).join(" · ")}</details>` : "");
 }
 function pickLaw(id) {
