@@ -1018,11 +1018,11 @@ const GATES = [
   ['Integrity', 'Boundary crossing', 'links between sectors are measured and logged, not assumed to mean wrongdoing'],
 ];
 const MONEY_TYPES = {
-  CORPORATE_PAC_CONTRIBUTED_TO: 'company PAC contributions', LOBBYIST_CONTRIBUTED_TO: "lobbyists' contributions", REGISTRANT_PAC_CONTRIBUTED_TO: "lobbying firms' PAC contributions",
+  CORPORATE_PAC_CONTRIBUTED_TO: 'company PAC contributions', COMPANY_CONTRIBUTED_TO: 'company money to PACs', LOBBYIST_CONTRIBUTED_TO: "lobbyists' contributions", REGISTRANT_PAC_CONTRIBUTED_TO: "lobbying firms' PAC contributions",
   FEDERAL_CONTRACTOR_FOR: 'federal contracts', FEDERAL_GRANT_FROM: 'federal grants', GRANT_FROM: 'grants', LOBBIES_FOR: 'lobbying (reported income)',
   TRADED_SECURITIES_OF: 'reported trades in its securities', HOLDS_INTEREST_IN: 'disclosed holdings in it', INCOME_FROM: 'disclosed income from it', FOUNDATION_GRANT_TO: 'foundation grants',
   // the names the map itself uses for these records (2026-12-04: 7,458 entries had money on the map that this section did not read)
-  LOAN_FROM: 'government-backed loans (SBA records)', FEDERAL_GRANT_RECIPIENT_OF: 'federal grants', GRANT_TO: 'foundation grants',
+  LOAN_FROM: 'government-backed loans (SBA records)', FEDERAL_GRANT_RECIPIENT_OF: 'federal grants', GRANT_TO: 'foundation grants', PAID_FOR_SERVICES: 'paid for services', OPERATES_FACILITY_UNDER_AGREEMENT_OF: 'runs a facility under an agreement', LEASES_FROM: 'leases from',
 };
 const amountIn = t => { const m = /\$([\d,]+(?:\.\d+)?)/.exec(t || ''); return m ? parseFloat(m[1].replace(/,/g, '')) : null; };
 const ROLE_TYPES = new Set(['DIRECTOR_OF', 'OFFICER_OF', 'POSITION_AT', 'OFFICIAL_OF', 'REPRESENTATIVE_IN', 'SENATOR_IN', 'COMMITTEE_MEMBER_OF', 'TEN_PERCENT_OWNER_OF', 'BENEFICIAL_OWNER_OF', 'TRUSTEE_OF', 'MEMBER_OF']);
