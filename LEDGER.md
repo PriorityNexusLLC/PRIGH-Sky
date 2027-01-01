@@ -160,3 +160,102 @@ Append-only record of what was added, edited, corrected, reviewed, deleted or pu
 | 2026-11-30 | Edited | Who gives to my representative: pick a state and a member of Congress, company PAC gifts and loops | 98e86057bccf | commit | 24133b1ebbd41d53 |
 | 2026-11-30 | Edited | refresh balance | 17ce48c0084a | commit | 8f3a4ac2dcf292e5 |
 | 2026-11-30 | Edited | Weekly site refresh: sky, flows, loops | 7798e57f9270 | commit | a168931b9cbd3536 |
+| 2026-12-02 | Edited | SEC changes refresh | 6397f53a8d56 | commit | 1418db041d2a4fd7 |
+| 2026-12-02 | Edited | PAC movement refresh | 4b42a64895b8 | commit | b4d85b3ed1f14398 |
+| 2026-12-02 | Edited | PAC movement refresh | e773d11dfa27 | commit | 7db49e88ae5709a2 |
+| 2026-12-02 | Edited | PAC movement refresh | 0310dd5d3119 | commit | 35055fd4ffcab55e |
+| 2026-12-02 | Edited | SEC changes refresh | 3fde089b231b | commit | 9f5f8e93e6b554a4 |
+| 2026-12-02 | Edited | PAC movement refresh | 3d7a435af96b | commit | a628311f8792dd66 |
+| 2026-12-03 | Edited | SEC changes refresh | dbd267574af8 | commit | a62b3244c1dbc5af |
+| 2026-12-03 | Edited | PAC movement refresh | 301ff774f42b | commit | f228da2e41e00f69 |
+| 2026-12-03 | Edited | Reports: holders that fell under five percent and still list the company later | 91f3a86b4a18 | commit | be9b683d8517d4b2 |
+| 2026-12-03 | Edited | Reports: every goodbye filing under five percent, not only 4.5 to 5 | e980cbb20057 | commit | fbf90e9998aea9f6 |
+| 2026-12-03 | Edited | Reports: filings in which every filer disclaims the reported shares | d51db56fbf0e | commit | 6c70dedafc0b1e2a |
+| 2026-12-03 | Edited | Reports: goodbye filers whose later list is over five percent of the company's own share count | 6e25e4cc4ba4 | commit | 8bb181a23f78bb94 |
+| 2026-12-03 | Edited | Reports: 13D/13G filings that came more than ninety days after their own event date | 73847263d42d | commit | e169c9c1ef79c89d |
+| 2026-12-03 | Edited | Reports: a manager's quarterly list and a 13D/13G under another name with the same share count | a6d68d544ebd | commit | ddfadb157bd3b117 |
+| 2026-12-03 | Edited | Reports: section 4.3 reads the loans and grants already on the map | b36e8e1cda29 | commit | 78148b11d8329e13 |
+| 2026-12-03 | Edited | Reports: section 4.3 shows each organization's own filed totals, by official ID | ae590a3f01a7 | commit | f13b7a62d16cd356 |
+| 2026-12-03 | Edited | Reports: company figures refreshed from the SEC's own data | 11dc4dd14d6f | commit | aff2c62b68c2ff7f |
+| 2026-12-03 | Edited | Reports: contracts, grants and loans grouped as funded projects in section 4.3 | feef7a39e580 | commit | 009228868f42bd83 |
+| 2026-12-03 | Edited | Reports: earlier years of each organization's own filed totals | 7fb2479c076b | commit | 1c6c200c4f0f2813 |
+| 2026-12-03 | Edited | Reports: company figures use the same filed line for every year | 1cdecc81821a | commit | afce780eba32d89f |
+| 2026-12-03 | Edited | Reports: every section lists its records in full | c8fec2c77d18 | commit | b67d1afb4b01fbd0 |
+| 2026-12-03 | Edited | Balance lists in full; report sections 4.3 and 4.4 as one record per row | 130a6722189c | commit | 979aeef92c45953f |
+| 2026-12-03 | Edited | Fund-officer and common-owner lists in full | 61c3b0332d3e | commit | e5a3264201583fe5 |
+| 2026-12-03 | Edited | Own filed totals: the annual report's figure where a later filing tags the year differently, with a note | 5dc45f6fcc26 | commit | 49b2a01347187a2b |
+| 2026-12-03 | Edited | Single points: the entities each one cuts off are listed in its report | 348f545d877b | commit | 6db7d512f92d89c4 |
+| 2026-12-04 | Edited | Reports read every connection; shared-boards wording; single-point names in Print | 931a8f070395 | commit | 944c18a0f4c4d831 |
+| 2026-12-04 | Edited | Start page: SEC changes card, monthly fingerprint wording; every omnibus loop listed | 6f26c7346094 | commit | 47b087a1affaed84 |
+| 2026-12-04 | Edited | Own filed totals: every company's net income checked against its annual report | b5d172b83094 | commit | 05d98a4dc843e722 |
+| 2026-12-04 | Edited | Report: says Priority Nexus publishes it exactly as the program built it | 67f56ace0542 | commit | e112fa3725bceff1 |
+| 2026-12-04 | Edited | PAC page: company PACs whose treasurer is also a company officer in SEC filings | 5a0c741df4f1 | commit | bf6e06b7d73f9ae9 |
+| 2026-12-04 | Corrected | Read-through fixes: report rows and summary, dominion explained, check state count, weekly page notes, funds office link | 2b2e478675df | commit | 914bdea9630f1bfe |
+| 2026-12-04 | Edited | Whole-site refresh: one law count on every page, tenure starts as a year, lobbying firm lists end at a whole name, funds label | 54a1cdf0f49a | commit | 48b10748ef09ce06 |
+| 2026-12-04 | Edited | Public page code says the founder | df0fa2c3dbfd | commit | e35c89b47a525310 |
+| 2026-12-04 | Edited | SEC changes refresh | 9161ec077884 | commit | db369bfda1609c5e |
+| 2026-12-04 | Edited | PAC movement refresh | a4cfef36d8ff | commit | 5739d79f9d61168f |
+| 2026-12-05 | Edited | SEC changes refresh | 9c56b83d00c7 | commit | 84b90fb457458762 |
+| 2026-12-05 | Edited | PAC movement refresh | d5bd3f14e26d | commit | a7a78c1ac5daa123 |
+| 2026-12-06 | Edited | SEC changes refresh | a8ec984f2d8f | commit | a226434fc59d71ae |
+| 2026-12-06 | Edited | PAC movement refresh | d8177496faf7 | commit | 9c57a29691a17c66 |
+| 2026-12-07 | Edited | SEC changes refresh | 92f5a1db3cb4 | commit | 867940d34c92a8e2 |
+| 2026-12-07 | Edited | PAC movement refresh | 0cbccf352882 | commit | 59e9f707620f6f99 |
+| 2026-12-08 | Edited | refresh balance | 3e960454303c | commit | 7fb4cf142103068d |
+| 2026-12-08 | Edited | Weekly site refresh: sky, flows, loops | ec6cb5de8771 | commit | c6f0f6957b662a93 |
+| 2026-12-08 | Edited | SEC changes refresh | 197e0c5d76df | commit | 4c2b3451f548aab4 |
+| 2026-12-08 | Edited | PAC movement refresh | 635a71bc50b8 | commit | c397ea1e0891603a |
+| 2026-12-09 | Edited | SEC changes refresh | b1a678fb6faa | commit | e0c5cbe0d9373883 |
+| 2026-12-09 | Edited | PAC movement refresh | 5ee690212064 | commit | 7f3c610c6da420fa |
+| 2026-12-10 | Edited | SEC changes refresh | ba2dfa9ccda0 | commit | 7b8d487a4e632d87 |
+| 2026-12-10 | Edited | PAC movement refresh | b77345459d06 | commit | 47ab385855a707fd |
+| 2026-12-12 | Edited | SEC changes refresh | d3c3a6cbab58 | commit | d33eae7af0c8920a |
+| 2026-12-12 | Edited | PAC movement refresh | 4b96202e46b4 | commit | c2beb02d1aef2c85 |
+| 2026-12-13 | Edited | SEC changes refresh | 7d2eb1e86698 | commit | b92334d0414f3141 |
+| 2026-12-13 | Edited | PAC movement refresh | 1a485580c849 | commit | e3ad224ea9d4f746 |
+| 2026-12-14 | Edited | SEC changes refresh | b6d8112f7ceb | commit | 7efe155b79435b5d |
+| 2026-12-14 | Edited | PAC movement refresh | 5ece6f0a18fa | commit | 3f4f0425fc2dc42c |
+| 2026-12-15 | Edited | Law Updates: weekly page, week ending 2026-12-13 | 0c417a1a7b9b | commit | 8ce288b15a2246cb |
+| 2026-12-15 | Edited | Law Updates: label reads What it is | 236534c68196 | commit | 02c20ad126ab3539 |
+| 2026-12-15 | Edited | refresh balance | 449e9f25a82d | commit | 0fa5c6733f8f1ce4 |
+| 2026-12-15 | Edited | Weekly site refresh: sky, flows, loops | 8abcaa3843cf | commit | 43ce4a940fce7e66 |
+| 2026-12-15 | Edited | SEC changes refresh | 20222754f3ee | commit | a2ea69123854b188 |
+| 2026-12-15 | Edited | PAC movement refresh | 3d9817a5e49f | commit | e744657e75a2a420 |
+| 2026-12-16 | Corrected | Law Updates: nine past weeks, 8 October to 6 December 2026; Utah line corrected | a297fceb54ba | commit | 4349dac2c88a1a82 |
+| 2026-12-16 | Edited | Accountability Check: short Updated line (date, what changed, old and new links) on changed laws | 3510e6ea1ba8 | commit | 288ee79ef9406ec7 |
+| 2026-12-16 | Edited | SEC changes refresh | 84ba3bb397b9 | commit | 48681541daf05120 |
+| 2026-12-16 | Edited | PAC movement refresh | b7a454c431d4 | commit | 993ad3696723626b |
+| 2026-12-16 | Edited | Law Updates, week of 7-13 December: 52 federal papers added | 9ab7d007561b | commit | 7fcb0ba3da452403 |
+| 2026-12-16 | Edited | Law Updates, week of 7-13 December: seven laws and four presidential papers added | cc015e325191 | commit | 3afc715889af2f70 |
+| 2026-12-17 | Edited | SEC changes refresh | 2a52876bf14c | commit | 300395f13f36a8f9 |
+| 2026-12-17 | Edited | PAC movement refresh | 90f5c67200dd | commit | 57998bd15e5cab67 |
+| 2026-12-17 | Edited | Law Updates: show the last day to answer, not days left | 59f6fd01a086 | commit | c4d90bedfe752f12 |
+| 2026-12-18 | Edited | SEC changes refresh | 2a797ebde315 | commit | 172012f6323ab22d |
+| 2026-12-18 | Edited | PAC movement refresh | 901df10c939f | commit | 88d8bc2e5d806222 |
+| 2026-12-19 | Edited | SEC changes refresh | 008dd56c1145 | commit | ff31e6bcbc3687b1 |
+| 2026-12-19 | Edited | PAC movement refresh | 855cada8c0de | commit | 5a0491d19a1cb988 |
+| 2026-12-20 | Edited | PAC movement refresh | cd2a10e0f3c5 | commit | 7a15c44536db2b6b |
+| 2026-12-21 | Edited | PAC movement refresh | e2169d783c7d | commit | 4a0847753935d3b0 |
+| 2026-12-22 | Edited | refresh balance | b817c4bfb802 | commit | c1d9e892fadd2c9d |
+| 2026-12-22 | Edited | Weekly site refresh: sky, flows, loops | 2a400db13b3e | commit | bc2d1ba94ae5f69e |
+| 2026-12-22 | Edited | PAC movement refresh | 91bfd1d062ee | commit | 5bb4b10e94347ec6 |
+| 2026-12-23 | Edited | SEC changes refresh | 4dea3616d05c | commit | c7e530ec0714f54e |
+| 2026-12-23 | Edited | PAC movement refresh | 8c2733ee756b | commit | 744a0c035f012e77 |
+| 2026-12-24 | Edited | SEC changes refresh | 9952a20bcfee | commit | 428083284725a3c4 |
+| 2026-12-24 | Edited | PAC movement refresh | 53b7d51eb387 | commit | 222a89081c7738d0 |
+| 2026-12-24 | Edited | Bar: follow the main menu (Projects & Reports, Contact & About) | 98254c1cf54c | commit | f97c7cd80a0d73a8 |
+| 2026-12-25 | Edited | PAC movement refresh | 9aee7c58012e | commit | 08c5be347495daca |
+| 2026-12-25 | Edited | Softer, lavender-tinted white for text, matching the main site | 84e0dcada993 | commit | 2e2da890a2a7b5b9 |
+| 2026-12-25 | Edited | Weekly pages: titles, counts and bold leads in the quiet purple, matching the reports | 68de902213d5 | commit | 7495dca926bbaacd |
+| 2026-12-26 | Edited | SEC changes refresh | c5ff26a6d969 | commit | 3b44f3114e53bc38 |
+| 2026-12-26 | Edited | PAC movement refresh | f005fb05e6b0 | commit | 9ca160155f121638 |
+| 2026-12-27 | Edited | PAC movement refresh | 31680ca421e6 | commit | b2a33823f8ba3572 |
+| 2026-12-28 | Edited | PAC movement refresh | 5932bddb6b96 | commit | 4c2ab3ace02fd21e |
+| 2026-12-29 | Edited | SEC changes refresh | 506252228a81 | commit | e94436ef97da3e8c |
+| 2026-12-29 | Edited | PAC movement refresh | 2c03f5b0a692 | commit | ac53a5dc19d8b135 |
+| 2026-12-29 | Edited | refresh balance | 352e36e3966b | commit | 4f43dacee29b3107 |
+| 2026-12-29 | Edited | Weekly site refresh: sky, flows, loops | 5c64cc06a650 | commit | bf04eab723012f06 |
+| 2026-12-30 | Edited | SEC changes refresh | 37a5a09ce1a3 | commit | 146f75a4f710e966 |
+| 2026-12-30 | Edited | PAC movement refresh | fb8a672ce7d1 | commit | e657efcf17c4d01a |
+| 2026-12-31 | Edited | SEC changes refresh | e4710eb1561e | commit | 0a1d5bf2f38f21c3 |
+| 2026-12-31 | Edited | PAC movement refresh | f55bce3b6028 | commit | 814727260aabb759 |
